@@ -334,23 +334,16 @@ const injectHeadMetadata = (html, page, projectsData) => {
     );
   }
 
-  const crawlerBoot = `
-  <script data-prerender-boot>
-    document.documentElement.classList.add("js");
-  </script>`;
-
   const crawlerStyle = `
   <style data-prerender-page>
     #root:has(.crawler-page) {
       min-height: 100vh;
       background: #050a08;
-    }
-
-    html.js #root:has(.crawler-page) {
       overflow: hidden;
     }
 
     .crawler-page {
+      display: none;
       box-sizing: border-box;
       max-width: 980px;
       margin: 0 auto;
@@ -358,10 +351,6 @@ const injectHeadMetadata = (html, page, projectsData) => {
       color: #effff3;
       font-family: Arial, sans-serif;
       line-height: 1.6;
-    }
-
-    html.js .crawler-page {
-      display: none;
     }
 
     .crawler-page nav {
@@ -401,7 +390,7 @@ const injectHeadMetadata = (html, page, projectsData) => {
     /\s*<noscript>\s*<style data-prerender-noscript>[\s\S]*?<\/style>\s*<\/noscript>/g,
     ""
   );
-  output = output.replace("</head>", `${crawlerBoot}\n${crawlerStyle}\n</head>`);
+  output = output.replace("</head>", `${crawlerStyle}\n</head>`);
   return output;
 };
 
