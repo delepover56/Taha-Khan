@@ -7,6 +7,7 @@ import {
   SITE,
   absoluteUrl,
   buildStructuredData,
+  getProjectGithubLinks,
   getRobotsContent,
   serializeStructuredData,
 } from "../src/seo/siteMetadata.js";
@@ -182,7 +183,12 @@ const renderPortfolioSnapshot = ({ projectsData }) => `
                 <p>${escapeHtml(project.category)} - ${escapeHtml(project.status)}</p>
                 ${renderList(project.stack)}
                 ${project.link ? `<p><a href="${escapeAttr(project.link)}">View ${escapeHtml(project.name)} live site</a></p>` : ""}
-                ${project.github ? `<p><a href="${escapeAttr(project.github)}">View ${escapeHtml(project.name)} source code</a></p>` : ""}
+                ${getProjectGithubLinks(project.github)
+                  .map(
+                    (githubLink, index) =>
+                      `<p><a href="${escapeAttr(githubLink)}">View ${escapeHtml(project.name)} source code${index > 0 ? ` ${index + 1}` : ""}</a></p>`
+                  )
+                  .join("")}
               </article>`
           )
           .join("")}

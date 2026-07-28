@@ -7,12 +7,38 @@ const STATUS_STYLES = {
   "Case Study": "border-[#4fd1b866] bg-[#4fd1b814] text-[#b8fff1]",
 };
 
-const ProjectCard = ({ project, priority = false }) => {
+const DESCRIPTION_PREVIEW_LENGTH = 185;
+
+const getProjectLinks = (value) => {
+  const links = Array.isArray(value) ? value : [value];
+
+  return links.filter(
+    (link) => typeof link === "string" && /^https?:\/\//i.test(link.trim())
+  );
+};
+
+const getDescriptionPreview = (description = "") => {
+  if (description.length <= DESCRIPTION_PREVIEW_LENGTH) {
+    return { preview: description, isTruncated: false };
+  }
+
+  const shortenedDescription = description.slice(0, DESCRIPTION_PREVIEW_LENGTH);
+  const lastCompleteWord = shortenedDescription.lastIndexOf(" ");
+
+  return {
+    preview: shortenedDescription.slice(0, lastCompleteWord),
+    isTruncated: true,
+  };
+};
+
+const ProjectCard = ({ project, priority = false, onReadMore }) => {
   const shouldReduceMotion = useReducedMotion();
   const statusClass =
     STATUS_STYLES[project.status] ?? "border-[#00ff5e44] bg-[#06180f] text-[#c7ffd8]";
   const imageLoading = priority ? "eager" : "lazy";
   const imageFetchPriority = priority ? "high" : "auto";
+  const githubLinks = getProjectLinks(project.github);
+  const { preview, isTruncated } = getDescriptionPreview(project.description);
 
   return (
     <SpotlightCard
@@ -104,7 +130,20 @@ const ProjectCard = ({ project, priority = false }) => {
           </div>
 
           <p className="poppins type-body-sm mt-2 leading-relaxed text-[#c7ffd8]">
-            {project.description}
+            {preview}
+            {isTruncated && (
+              <>
+                <span aria-hidden="true">… </span>
+                <button
+                  type="button"
+                  onClick={onReadMore}
+                  aria-label={`Read more about ${project.name}`}
+                  className="poppins-semibold cursor-pointer text-[#00ff5e] underline decoration-[#00ff5e66] underline-offset-4 transition-colors hover:text-[#9fffbf] focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ff5e66]"
+                >
+                  Read more
+                </button>
+              </>
+            )}
           </p>
         </div>
 
@@ -133,18 +172,19 @@ const ProjectCard = ({ project, priority = false }) => {
                 View Live
               </StarBorder>
             )}
-            {project.github && (
+            {githubLinks.map((githubLink, index) => (
               <StarBorder
-                href={project.github}
+                key={githubLink}
+                href={githubLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`View ${project.name} GitHub repository`}
+                aria-label={`View ${project.name} GitHub repository${index > 0 ? ` ${index + 1}` : ""}`}
                 className="poppins-semibold rounded-full md:w-max w-full text-center text-[10px] uppercase tracking-[0.24em] text-[#9fffbf] hover:text-white"
                 contentClassName="min-h-10 px-4 py-2"
               >
-                GitHub
+                GitHub{index > 0 ? ` ${index + 1}` : ""}
               </StarBorder>
-            )}
+            ))}
           </div>
         </div>
       </div>

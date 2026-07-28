@@ -7,7 +7,7 @@ export const SITE = {
   language: "en",
   locale: "en_US",
   themeColor: "#00ff5e",
-  dateModified: "2026-07-03",
+  dateModified: "2026-07-28",
   defaultImage: "/Images/preview.png",
   defaultImageWidth: 1365,
   defaultImageHeight: 767,
@@ -196,26 +196,38 @@ const buildBreadcrumb = (page) => {
   };
 };
 
-const buildProjectItem = (project) => ({
-  "@type": "CreativeWork",
-  name: project.name,
-  description: project.description,
-  image: {
-    "@type": "ImageObject",
-    url: absoluteUrl(project.image),
-    width: project.imageWidth,
-    height: project.imageHeight,
-    caption: project.alt,
-  },
-  url: project.link || undefined,
-  sameAs: project.github || undefined,
-  genre: project.category,
-  keywords: project.stack?.join(", "),
-  isAccessibleForFree: true,
-  creator: {
-    "@id": `${SITE.origin}/#person`,
-  },
-});
+export const getProjectGithubLinks = (value) => {
+  const links = Array.isArray(value) ? value : [value];
+
+  return links.filter(
+    (link) => typeof link === "string" && /^https?:\/\//i.test(link.trim())
+  );
+};
+
+const buildProjectItem = (project) => {
+  const githubLinks = getProjectGithubLinks(project.github);
+
+  return {
+    "@type": "CreativeWork",
+    name: project.name,
+    description: project.description,
+    image: {
+      "@type": "ImageObject",
+      url: absoluteUrl(project.image),
+      width: project.imageWidth,
+      height: project.imageHeight,
+      caption: project.alt,
+    },
+    url: project.link || undefined,
+    sameAs: githubLinks.length > 0 ? githubLinks : undefined,
+    genre: project.category,
+    keywords: project.stack?.join(", "),
+    isAccessibleForFree: true,
+    creator: {
+      "@id": `${SITE.origin}/#person`,
+    },
+  };
+};
 
 export const buildStructuredData = (page, { projects = [] } = {}) => {
   if (page.key === "notFound") return null;
