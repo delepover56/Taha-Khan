@@ -84,7 +84,7 @@ const ProjectDetailsDialog = ({ project, onClose }) => {
           <span aria-hidden="true">&times;</span>
         </button>
 
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-3xl bg-[#050a08]">
+        <div className="relative h-[clamp(13rem,38vh,22rem)] w-full overflow-hidden rounded-t-3xl bg-[#050a08]">
           <img
             src={project.image}
             alt={project.alt}
@@ -180,3 +180,4 @@ const ProjectDetailsDialog = ({ project, onClose }) => {
 };
 
 export default ProjectDetailsDialog;
+

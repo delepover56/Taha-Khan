@@ -10,7 +10,7 @@ import {
   viewportOnce,
 } from "@/animations/motionPresets";
 
-const FILTERS = ["All", "Frontend", "React", "WordPress", "Shopify"];
+const FILTERS = ["All", "Frontend", "React", "MERN", "Full Stack", "WordPress", "Shopify"];
 
 const galleryTransition = {
   duration: 0.38,
