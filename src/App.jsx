@@ -7,6 +7,7 @@ import Footer from "@/components/layout/Footer";
 import ScrollToOutlet from "@/components/ScrollToOutlet";
 import AppPreloader from "@/components/AppPreloader";
 import RouteSEO from "@/components/RouteSEO";
+import CustomCursor from "@/components/CustomCursor";
 import { useMemo } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { fadeUp, transitionSlow } from "@/animations/motionPresets";
@@ -23,6 +24,7 @@ function App() {
   return (
     <>
       <RouteSEO />
+      <CustomCursor />
       <a
         href="#route-outlet"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[10000] focus:rounded-xl focus:border focus:border-[#00ff5e88] focus:bg-[#06180f] focus:px-4 focus:py-3 focus:text-sm focus:text-white focus:outline-none focus:ring-2 focus:ring-[#00ff5e66]"
