@@ -1,15 +1,15 @@
 [
   {
-    "name": "Taskly",
-    "link": "https://taskly-taha.vercel.app/",
+    "name": "Nexora",
+    "link": "https://nexora-taha.vercel.app/",
     "github": [
-      "https://github.com/delepover56/Taskly"
+      "https://github.com/delepover56/Nexora"
     ],
-    "image": "/Images/Projects/Taskly-1.webp",
+    "image": "/Images/Projects/NexoraHome.webp",
     "imageWidth": 1280,
     "imageHeight": 800,
-    "alt": "Taskly dashboard showing task cards, progress stats, calendar insights, and workspace navigation",
-    "description": "Taskly is a full-stack task management app inspired by tools like ClickUp and Trello, built for organizing work across dashboards, filtered task views, notifications, profiles, and account-based workspaces. It uses React, Vite, Tailwind CSS, Node.js, Express, MongoDB Atlas, Cloudinary, and Gmail-powered verification emails. The main challenge was turning a static task UI into a real authenticated product with protected routes, persistent user data, task CRUD, profile updates, responsive layouts, and production deployment. We resolved it with a MERN architecture, reusable UI primitives, server-side validation, secure session cookies, MongoDB-backed task storage, avatar uploads, and a Vercel deployment split between frontend and API projects.",
+    "alt": "Nexora dashboard showing task cards, progress stats, calendar insights, and workspace navigation",
+    "description": "Nexora is a full-stack task management app inspired by tools like ClickUp and Trello, built for organizing work across dashboards, filtered task views, notifications, profiles, and account-based workspaces. It uses React, Vite, Tailwind CSS, Node.js, Express, MongoDB Atlas, Cloudinary, and Gmail-powered verification emails. The main challenge was turning a static task UI into a real authenticated product with protected routes, persistent user data, task CRUD, profile updates, responsive layouts, and production deployment. We resolved it with a MERN architecture, reusable UI primitives, server-side validation, secure session cookies, MongoDB-backed task storage, avatar uploads, and a Vercel deployment split between frontend and API projects.",
     "category": "MERN",
     "filters": [
       "MERN",

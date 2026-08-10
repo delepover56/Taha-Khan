@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import ResumeDownloadCard from "@/components/resume/ResumeDownloadCard";
+import ResumeCertifications from "@/components/resume/ResumeCertifications";
 import ResumeSkillGroup from "@/components/resume/ResumeSkillGroup";
 import ResumeTimeline from "@/components/resume/ResumeTimeline";
 import { SpotlightCard } from "@/components/reactbits";
@@ -78,7 +79,7 @@ const Resume = () => {
       </motion.div>
 
       <motion.div variants={itemVariants}>
-        <ResumeTimeline
+        <ResumeCertifications
           eyebrow={resumeData.certifications.eyebrow}
           title={resumeData.certifications.title}
           summary={resumeData.certifications.summary}

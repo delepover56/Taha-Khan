@@ -33,9 +33,42 @@
   },
   "certifications": {
     "eyebrow": "Certifications",
-    "title": "Verified experience",
-    "summary": "Official documentation of professional roles and experience.",
+    "title": "Professional certifications",
+    "summary": "Verified certifications and credentials demonstrating practical front-end development skills.",
     "items": [
+      {
+        "id": "freecodecamp-front-end-development-libraries-v9",
+        "period": "Issued Aug 10, 2026",
+        "title": "Frontend Development",
+        "place": "freeCodeCamp",
+        "note": "Earned freeCodeCamp’s Front-End Development Libraries Developer Certification after completing approximately 300 hours of coursework and successfully passing the certification exam. Demonstrates practical experience with React and modern front-end development, including reusable components, props, state management, event handling, conditional rendering, forms, data-driven interfaces, and building interactive web applications.",
+        "credentialId": "taha_khan53-felv9",
+        "link": "https://freecodecamp.org/certification/taha_khan53/front-end-development-libraries-v9",
+        "linkLabel": "Show credential",
+        "skills": ["React.js", "JavaScript", "TypeScript", "Tailwind CSS"]
+      },
+      {
+        "id": "freecodecamp-javascript-v9",
+        "period": "Issued Aug 8, 2026",
+        "title": "JavaScript Developer",
+        "place": "freeCodeCamp",
+        "note": "Earned freeCodeCamp’s JavaScript Developer Certification after completing approximately 300 hours of coursework and successfully passing the certification exam. Demonstrates practical knowledge of JavaScript fundamentals, ES6+ syntax, functions, arrays, objects, DOM manipulation, event handling, asynchronous programming, debugging, and building interactive web applications.",
+        "credentialId": "taha_khan53-jsv9",
+        "link": "https://freecodecamp.org/certification/taha_khan53/javascript-v9",
+        "linkLabel": "Show credential",
+        "skills": ["JavaScript", "HTML5", "CSS3"]
+      },
+      {
+        "id": "freecodecamp-responsive-web-design-v9",
+        "period": "Issued Aug 7, 2026",
+        "title": "Responsive Web Design",
+        "place": "freeCodeCamp",
+        "note": "Earned freeCodeCamp’s Responsive Web Design Developer Certification after completing approximately 300 hours of coursework and successfully passing the certification exam. Demonstrates practical knowledge of HTML, CSS, responsive web design, accessibility, Flexbox, CSS Grid, and building responsive interfaces across different screen sizes and devices.",
+        "credentialId": "taha_khan53-rwdv9",
+        "link": "https://freecodecamp.org/certification/taha_khan53/responsive-web-design-v9",
+        "linkLabel": "Show credential",
+        "skills": ["HTML5", "CSS3"]
+      },
       {
         "id": "rawd-experience-certificate",
         "period": "Issued Mar 2026",
