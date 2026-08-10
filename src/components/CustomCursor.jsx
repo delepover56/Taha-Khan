@@ -14,6 +14,7 @@ const CustomCursor = () => {
   const [supportsCustomCursor, setSupportsCustomCursor] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [isInteractive, setIsInteractive] = useState(false);
+  const [isPressed, setIsPressed] = useState(false);
   const pointerX = useMotionValue(-100);
   const pointerY = useMotionValue(-100);
   const glowX = useSpring(pointerX, { stiffness: 420, damping: 32, mass: 0.35 });
@@ -46,16 +47,27 @@ const CustomCursor = () => {
       setIsInteractive(Boolean(event.target.closest?.(INTERACTIVE_SELECTOR)));
     };
     const handlePointerLeave = () => setIsVisible(false);
-    const handleWindowBlur = () => setIsVisible(false);
+    const handlePointerDown = () => setIsPressed(true);
+    const handlePointerUp = () => setIsPressed(false);
+    const handleWindowBlur = () => {
+      setIsVisible(false);
+      setIsPressed(false);
+    };
 
     document.addEventListener("pointermove", handlePointerMove, { passive: true });
     document.addEventListener("pointerleave", handlePointerLeave);
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("pointerup", handlePointerUp);
+    document.addEventListener("pointercancel", handlePointerUp);
     window.addEventListener("blur", handleWindowBlur);
 
     return () => {
       document.documentElement.classList.remove("custom-cursor-enabled");
       document.removeEventListener("pointermove", handlePointerMove);
       document.removeEventListener("pointerleave", handlePointerLeave);
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("pointerup", handlePointerUp);
+      document.removeEventListener("pointercancel", handlePointerUp);
       window.removeEventListener("blur", handleWindowBlur);
     };
   }, [pointerX, pointerY, supportsCustomCursor]);
@@ -69,7 +81,7 @@ const CustomCursor = () => {
         style={{ x: glowX, y: glowY, marginLeft: -18, marginTop: -18 }}
         animate={{
           opacity: isVisible ? 1 : 0,
-          scale: isInteractive ? 1.55 : 1,
+          scale: isPressed ? 0.72 : isInteractive ? 1.55 : 1,
         }}
         transition={{ duration: 0.18, ease: "easeOut" }}
       />
@@ -78,7 +90,7 @@ const CustomCursor = () => {
         style={{ x: pointerX, y: pointerY, marginLeft: -4, marginTop: -4 }}
         animate={{
           opacity: isVisible ? 1 : 0,
-          scale: isInteractive ? 0.7 : 1,
+          scale: isPressed ? 0.55 : isInteractive ? 0.7 : 1,
         }}
         transition={{ duration: 0.12 }}
       />

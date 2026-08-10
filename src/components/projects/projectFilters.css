@@ -1,0 +1,15 @@
+.project-filters-swiper.swiper {
+  position: relative !important;
+  display: block;
+  height: auto;
+  overflow: hidden;
+}
+
+.project-filters-swiper .swiper-wrapper {
+  align-items: center;
+}
+
+.project-filters-swiper .swiper-slide {
+  width: auto;
+  padding-bottom: 0;
+}

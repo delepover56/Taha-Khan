@@ -8,6 +8,7 @@ import ScrollToOutlet from "@/components/ScrollToOutlet";
 import AppPreloader from "@/components/AppPreloader";
 import RouteSEO from "@/components/RouteSEO";
 import CustomCursor from "@/components/CustomCursor";
+import ContentProtection from "@/components/ContentProtection";
 import { useMemo } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { fadeUp, transitionSlow } from "@/animations/motionPresets";
@@ -24,6 +25,7 @@ function App() {
   return (
     <>
       <RouteSEO />
+      <ContentProtection />
       <CustomCursor />
       <a
         href="#route-outlet"
