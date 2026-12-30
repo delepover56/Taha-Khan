@@ -184,7 +184,7 @@
   },
   {
     "name": "Bakersfield Tree Removal Solutions",
-    "link": "https://bakersfieldtreeremovalsolutions.com/",
+    "link": "",
     "github": [],
     "image": "/Images/Projects/Bakersfield-Tree-Removal.webp",
     "imageWidth": 1280,
@@ -208,12 +208,13 @@
       "/Images/Icons/CSS.svg",
       "/Images/Icons/JavaScript.svg"
     ],
-    "status": "Live",
-    "featured": false
+    "status": "No longer online",
+    "featured": false,
+    "offlineLink": "https://bakersfieldtreeremovalsolutions.com/"
   },
   {
     "name": "Endless Blue Villa",
-    "link": "https://endlessblueturksandcaicos.com/",
+    "link": "",
     "github": [],
     "image": "/Images/Projects/Endless-Blue-Villa.webp",
     "imageWidth": 1280,
@@ -236,8 +237,9 @@
       "/Images/Icons/CSS.svg",
       "/Images/Icons/JavaScript.svg"
     ],
-    "status": "Live",
-    "featured": true
+    "status": "No longer online",
+    "featured": true,
+    "offlineLink": "https://endlessblueturksandcaicos.com/"
   },
   {
     "name": "Jalbani Writes",

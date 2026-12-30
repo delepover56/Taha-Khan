@@ -49,7 +49,8 @@ src/
   pages/                Route pages: About, Resume, Portfolio, Contact, 404
   index.css             Colour, type, and spacing tokens, plus shared classes
 scripts/
-  prerender-site.mjs    Writes page HTML, metadata, sitemap, and robots.txt after a build
+  prerender-site.mjs    Writes page HTML, metadata, sitemap, robots.txt, and llms.txt after a build
+  indexnow.mjs          Tells Bing and other IndexNow search engines about updated pages
 ```
 
 ## Routes
@@ -148,6 +149,12 @@ This project is configured for Vercel deployment. Build output is generated with
 ```bash
 npm run build
 ```
+
+## Search and AI Visibility
+
+- Page titles, descriptions, and dates live in `src/seo/siteMetadata.js`. Change `dateModified` when the content changes.
+- `src/seo/structuredData.js` builds the JSON-LD and `src/seo/llmsText.js` builds `llms.txt`. Both read the JSON files in `src/data`, so they stay in step with the site.
+- After a deployment is live, run `npm run indexnow` to tell Bing, Yandex, and other IndexNow search engines about the pages. Google does not use IndexNow; use Search Console for Google.
 
 ## License
 

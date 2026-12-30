@@ -1,14 +1,12 @@
 import { useEffect, useMemo } from "react";
 import { useLocation } from "react-router";
-import projectsData from "@/data/projectsData.json";
 import {
   SITE,
   absoluteUrl,
-  buildStructuredData,
   getPageMetadata,
   getRobotsContent,
   getSocialImage,
-  serializeStructuredData,
+  normalizePath,
 } from "@/seo/siteMetadata";
 
 const upsertMeta = ({ name, property, content }) => {
@@ -39,23 +37,12 @@ const upsertLink = ({ rel, href }) => {
   element.setAttribute("href", href);
 };
 
-const upsertStructuredData = (data) => {
-  const selector = 'script[type="application/ld+json"][data-seo="structured-data"]';
-  let element = document.head.querySelector(selector);
-
-  if (!data) {
-    element?.remove();
-    return;
-  }
-
-  if (!element) {
-    element = document.createElement("script");
-    element.setAttribute("type", "application/ld+json");
-    element.setAttribute("data-seo", "structured-data");
-    document.head.appendChild(element);
-  }
-
-  element.textContent = serializeStructuredData(data);
+// The build writes each page's structured data into its HTML. After moving to another page it
+// would describe the wrong one, so it goes.
+const servedPath = normalizePath(window.location.pathname);
+const dropStaleStructuredData = (path) => {
+  if (path === servedPath) return;
+  document.head.querySelector('script[data-seo="structured-data"]')?.remove();
 };
 
 const RouteSEO = ({ path }) => {
@@ -69,7 +56,6 @@ const RouteSEO = ({ path }) => {
     const canonicalUrl = absoluteUrl(page.path);
     const imageUrl = getSocialImage();
     const robots = getRobotsContent(page);
-    const structuredData = buildStructuredData(page, { projects: projectsData });
 
     document.documentElement.lang = SITE.language;
     document.title = page.title;
@@ -84,7 +70,7 @@ const RouteSEO = ({ path }) => {
     upsertLink({ rel: "canonical", href: canonicalUrl });
 
     upsertMeta({ property: "og:locale", content: SITE.locale });
-    upsertMeta({ property: "og:type", content: "website" });
+    upsertMeta({ property: "og:type", content: page.key === "home" ? "profile" : "website" });
     upsertMeta({ property: "og:title", content: page.title });
     upsertMeta({ property: "og:description", content: page.description });
     upsertMeta({ property: "og:url", content: canonicalUrl });
@@ -102,7 +88,7 @@ const RouteSEO = ({ path }) => {
     upsertMeta({ name: "twitter:image", content: imageUrl });
     upsertMeta({ name: "twitter:image:alt", content: SITE.defaultImageAlt });
 
-    upsertStructuredData(structuredData);
+    dropStaleStructuredData(page.path);
   }, [page]);
 
   return null;

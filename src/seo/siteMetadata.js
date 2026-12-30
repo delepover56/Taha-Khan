@@ -2,16 +2,17 @@ export const SITE = {
   name: "Taha Khan Portfolio",
   shortName: "Taha Khan",
   personName: "M. Taha Khan",
+  fullName: "Muhammad Taha Khan",
   role: "Front-End Developer",
   origin: "https://taha-khan.vercel.app",
   language: "en",
   locale: "en_US",
   themeColor: "#080d17",
   dateModified: "2026-12-30",
-  defaultImage: "/Images/preview.png",
+  defaultImage: "/Images/preview.png?v=3",
   defaultImageWidth: 1200,
   defaultImageHeight: 630,
-  defaultImageAlt: "Preview of Taha Khan front-end developer portfolio",
+  defaultImageAlt: "Taha Khan, front-end developer. React, WordPress, WooCommerce, Shopify",
   email: "mailto:Taha82426980@gmail.com",
   emailAddress: "Taha82426980@gmail.com",
   phone: "+923192924947",
@@ -126,207 +127,7 @@ export const getPageMetadata = (path = "/") => {
   return PAGE_METADATA[canonicalPath] ?? PAGE_METADATA["/404"];
 };
 
-const personEntity = {
-  "@type": "Person",
-  "@id": `${SITE.origin}/#person`,
-  name: SITE.personName,
-  alternateName: SITE.shortName,
-  url: SITE.origin,
-  image: absoluteUrl("/Images/myAvatar.webp"),
-  jobTitle: SITE.role,
-  description: PAGE_METADATA["/"].description,
-  email: SITE.emailAddress,
-  telephone: SITE.phone,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Karachi",
-    addressCountry: SITE.addressCountry,
-  },
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "professional inquiries",
-    email: SITE.emailAddress,
-    telephone: SITE.phone,
-    areaServed: "Worldwide",
-    availableLanguage: ["English", "Urdu"],
-  },
-  sameAs: SITE.socialLinks,
-  worksFor: {
-    "@type": "Organization",
-    name: "Nexa Commerce",
-    alternateName: "GRQ Holdings",
-  },
-  alumniOf: {
-    "@type": "EducationalOrganization",
-    name: "Aptech Learning Pakistan",
-  },
-  hasCredential: {
-    "@type": "EducationalOccupationalCredential",
-    name: "Higher Diploma in Software Engineering",
-    credentialCategory: "diploma",
-  },
-  knowsAbout: SITE.skills,
-  knowsLanguage: ["English", "Urdu"],
-  hasOccupation: {
-    "@type": "Occupation",
-    name: SITE.role,
-    occupationLocation: {
-      "@type": "City",
-      name: "Karachi",
-    },
-    skills: SITE.skills.join(", "),
-  },
-};
-
-const websiteEntity = {
-  "@type": "WebSite",
-  "@id": `${SITE.origin}/#website`,
-  url: SITE.origin,
-  name: SITE.name,
-  inLanguage: SITE.language,
-  description: PAGE_METADATA["/"].description,
-  creator: {
-    "@id": `${SITE.origin}/#person`,
-  },
-  publisher: {
-    "@id": `${SITE.origin}/#person`,
-  },
-};
-
-const buildBreadcrumb = (page) => {
-  const items =
-    page.path === "/"
-      ? [{ name: "Home", path: "/" }]
-      : [
-          { name: "Home", path: "/" },
-          { name: page.breadcrumbName, path: page.path },
-        ];
-
-  return {
-    "@type": "BreadcrumbList",
-    "@id": `${absoluteUrl(page.path)}#breadcrumb`,
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: absoluteUrl(item.path),
-    })),
-  };
-};
-
-export const getProjectGithubLinks = (value) => {
-  const links = Array.isArray(value) ? value : [value];
-
-  return links.filter(
-    (link) => typeof link === "string" && /^https?:\/\//i.test(link.trim())
-  );
-};
-
-const buildProjectItem = (project) => {
-  const githubLinks = getProjectGithubLinks(project.github);
-
-  return {
-    "@type": "CreativeWork",
-    name: project.name,
-    description: project.description,
-    image: {
-      "@type": "ImageObject",
-      url: absoluteUrl(project.image),
-      width: project.imageWidth,
-      height: project.imageHeight,
-      caption: project.alt,
-    },
-    url: project.link || undefined,
-    sameAs: githubLinks.length > 0 ? githubLinks : undefined,
-    genre: project.category,
-    keywords: project.stack?.join(", "),
-    isAccessibleForFree: true,
-    creator: {
-      "@id": `${SITE.origin}/#person`,
-    },
-  };
-};
-
-export const buildStructuredData = (page, { projects = [] } = {}) => {
-  if (page.key === "notFound") return null;
-
-  const canonical = absoluteUrl(page.path);
-  const breadcrumb = buildBreadcrumb(page);
-  const webPage = {
-    "@type": page.schemaType,
-    "@id": `${canonical}#webpage`,
-    url: canonical,
-    name: page.title,
-    description: page.description,
-    inLanguage: SITE.language,
-    dateModified: SITE.dateModified,
-    isPartOf: {
-      "@id": `${SITE.origin}/#website`,
-    },
-    about: {
-      "@id": `${SITE.origin}/#person`,
-    },
-    author: {
-      "@id": `${SITE.origin}/#person`,
-    },
-    publisher: {
-      "@id": `${SITE.origin}/#person`,
-    },
-    primaryImageOfPage: {
-      "@type": "ImageObject",
-      url: absoluteUrl(SITE.defaultImage),
-      width: SITE.defaultImageWidth,
-      height: SITE.defaultImageHeight,
-    },
-    breadcrumb: {
-      "@id": `${canonical}#breadcrumb`,
-    },
-  };
-
-  const graph = [personEntity, websiteEntity, breadcrumb, webPage];
-
-  if (page.key === "home" || page.key === "resume") {
-    webPage.mainEntity = {
-      "@id": `${SITE.origin}/#person`,
-    };
-  }
-
-  if (page.key === "portfolio") {
-    const itemList = {
-      "@type": "ItemList",
-      "@id": `${canonical}#projects`,
-      name: "Selected portfolio projects",
-      url: canonical,
-      numberOfItems: projects.length,
-      itemListElement: projects.map((project, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        item: buildProjectItem(project),
-      })),
-    };
-
-    webPage.mainEntity = {
-      "@id": `${canonical}#projects`,
-    };
-    graph.push(itemList);
-  }
-
-  if (page.key === "contact") {
-    webPage.mainEntity = {
-      "@id": `${SITE.origin}/#person`,
-    };
-  }
-
-  return {
-    "@context": "https://schema.org",
-    "@graph": graph,
-  };
-};
-
 export const getRobotsContent = (page) =>
-  page.robots ?? "index, follow, max-image-preview:large";
+  page.robots ?? "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
 
 export const getSocialImage = () => absoluteUrl(SITE.defaultImage);
-
-export const serializeStructuredData = (data) =>
-  JSON.stringify(data).replace(/</g, "\\u003c");

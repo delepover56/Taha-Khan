@@ -39,15 +39,19 @@ const Slide = ({ project, index }) => {
       <div data-part="info" className="stage__info order-3">
         <p className="copy">{getProjectSummary(project)}</p>
         <div className="flex shrink-0 gap-3">
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`View Live: ${project.name}`}
-            className="btn btn-solid max-lg:flex-1"
-          >
-            View Live
-          </a>
+          {project.link ? (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View Live: ${project.name}`}
+              className="btn btn-solid max-lg:flex-1"
+            >
+              View Live
+            </a>
+          ) : (
+            <p className="flex min-h-11 items-center text-sm text-muted">{project.status}</p>
+          )}
           {github ? (
             <a
               href={github}

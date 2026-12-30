@@ -67,7 +67,8 @@
           "width": 995,
           "height": 1327,
           "alt": "Provisional certificate from Aptech Learning awarding Muhammad Taha Khan the Higher Diploma in Software Engineering with DAE-CIT Bridge Courses on 16 February 2026, grade A"
-        }
+        },
+        "category": "diploma"
       },
       {
         "id": "freecodecamp-front-end-development-libraries-v9",
@@ -83,7 +84,8 @@
           "JavaScript",
           "TypeScript",
           "Tailwind CSS"
-        ]
+        ],
+        "category": "certification"
       },
       {
         "id": "freecodecamp-javascript-v9",
@@ -98,7 +100,8 @@
           "JavaScript",
           "HTML5",
           "CSS3"
-        ]
+        ],
+        "category": "certification"
       },
       {
         "id": "freecodecamp-responsive-web-design-v9",
@@ -112,7 +115,8 @@
         "skills": [
           "HTML5",
           "CSS3"
-        ]
+        ],
+        "category": "certification"
       },
       {
         "id": "rawd-experience-certificate",

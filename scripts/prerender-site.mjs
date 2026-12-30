@@ -6,12 +6,11 @@ import {
   INDEXABLE_ROUTES,
   SITE,
   absoluteUrl,
-  buildStructuredData,
-  getProjectGithubLinks,
   getRobotsContent,
-  serializeStructuredData,
 } from "../src/seo/siteMetadata.js";
-import { LEAD_IMAGE_SIZES, projectImage } from "../src/lib/projects.js";
+import { buildLlmsText } from "../src/seo/llmsText.js";
+import { buildStructuredData, serializeStructuredData } from "../src/seo/structuredData.js";
+import { LEAD_IMAGE_SIZES, getProjectLinks, projectImage } from "../src/lib/projects.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(__dirname, "..");
@@ -95,6 +94,20 @@ const renderAboutSnapshot = ({ aboutData, sideInfoBox }) => `
           )
           .join("")}
       </section>
+
+      <section>
+        <h2>${escapeHtml(aboutData.faqSection.title)}</h2>
+        ${aboutData.faqSection.items
+          .map(
+            ({ question, answer, link }) => `
+              <section>
+                <h3>${escapeHtml(question)}</h3>
+                <p>${escapeHtml(answer)}</p>
+                ${link ? `<p><a href="${escapeAttr(link.to)}">${escapeHtml(link.label)}</a></p>` : ""}
+              </section>`
+          )
+          .join("")}
+      </section>
     </article>`;
 
 const renderTimeline = (section) => `
@@ -111,6 +124,7 @@ const renderTimeline = (section) => `
                   <h3>${escapeHtml(item.title)}</h3>
                   <p>${escapeHtml(item.place)}</p>
                   ${item.note ? `<p>${escapeHtml(item.note)}</p>` : ""}
+                  ${item.link ? `<p><a href="${escapeAttr(item.link)}">${escapeHtml(item.linkLabel)}: ${escapeHtml(item.title)}</a></p>` : ""}
                 </li>`
             )
             .join("")}
@@ -185,7 +199,7 @@ const renderPortfolioSnapshot = ({ projectsData }) => `
                 <p>${escapeHtml(project.category)} - ${escapeHtml(project.status)}</p>
                 ${renderList(project.stack)}
                 ${project.link ? `<p><a href="${escapeAttr(project.link)}">View ${escapeHtml(project.name)} live site</a></p>` : ""}
-                ${getProjectGithubLinks(project.github)
+                ${getProjectLinks(project.github)
                   .map(
                     (githubLink, index) =>
                       `<p><a href="${escapeAttr(githubLink)}">View ${escapeHtml(project.name)} source code${index > 0 ? ` ${index + 1}` : ""}</a></p>`
@@ -288,10 +302,10 @@ const setCanonical = (html, href) =>
     `<link rel="canonical" href="${escapeAttr(href)}" />`
   );
 
-const injectHeadMetadata = (html, page, projectsData) => {
+const injectHeadMetadata = (html, page, data) => {
   const canonical = absoluteUrl(page.path);
   const image = absoluteUrl(SITE.defaultImage);
-  const structuredData = buildStructuredData(page, { projects: projectsData });
+  const structuredData = buildStructuredData(page, data);
   let output = html.replace(
     /<title>[\s\S]*?<\/title>/i,
     `<title>${escapeHtml(page.title)}</title>`
@@ -305,7 +319,7 @@ const injectHeadMetadata = (html, page, projectsData) => {
   output = setMetaName(output, "theme-color", SITE.themeColor);
   output = setMetaName(output, "color-scheme", "dark");
   output = setMetaProperty(output, "og:locale", SITE.locale);
-  output = setMetaProperty(output, "og:type", "website");
+  output = setMetaProperty(output, "og:type", page.key === "home" ? "profile" : "website");
   output = setMetaProperty(output, "og:title", page.title);
   output = setMetaProperty(output, "og:description", page.description);
   output = setMetaProperty(output, "og:url", canonical);
@@ -466,31 +480,42 @@ const writeRouteHtml = async (route, html) => {
   );
 };
 
-const renderSitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+const renderSitemapImages = (route, projectsData) => {
+  const images = {
+    "/": ["/Images/myAvatar.webp"],
+    "/portfolio": projectsData.map((project) => project.image),
+  }[route];
+
+  return (images ?? [])
+    .map((image) => `\n    <image:image><image:loc>${absoluteUrl(image)}</image:loc></image:image>`)
+    .join("");
+};
+
+const renderSitemap = ({ projectsData }) => `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${INDEXABLE_ROUTES.map((route) => {
   const page = PAGE_METADATA[route];
 
   return `  <url>
     <loc>${absoluteUrl(page.path)}</loc>
-    <lastmod>${SITE.dateModified}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>${page.priority}</priority>
+    <lastmod>${SITE.dateModified}</lastmod>${renderSitemapImages(route, projectsData)}
   </url>`;
 }).join("\n")}
 </urlset>
 `;
 
+// Every search engine and AI crawler is welcome. Private files are kept out with headers in vercel.json.
 const renderRobots = () => `User-agent: *
 Allow: /
 
 Sitemap: ${absoluteUrl("/sitemap.xml")}
 `;
 
-const writeCrawlFiles = async () => {
+const writeCrawlFiles = async (data) => {
   await Promise.all([
-    writeFile(path.join(distDir, "sitemap.xml"), renderSitemap()),
+    writeFile(path.join(distDir, "sitemap.xml"), renderSitemap(data)),
     writeFile(path.join(distDir, "robots.txt"), renderRobots()),
+    writeFile(path.join(distDir, "llms.txt"), buildLlmsText(data)),
   ]);
 };
 
@@ -517,7 +542,7 @@ const main = async () => {
   await Promise.all(
     ROUTES_TO_PRERENDER.map(async (route) => {
       const page = PAGE_METADATA[route];
-      const head = injectHeadMetadata(indexHtml, page, projectsData);
+      const head = injectHeadMetadata(indexHtml, page, data);
       const html = injectPageAssets(head, route, manifest, projectsData[0]).replace(
         /<div id="root">\s*<\/div>/,
         `<div id="root">\n${renderSnapshot(route, data)}\n  </div>`
@@ -527,9 +552,9 @@ const main = async () => {
     })
   );
 
-  await writeCrawlFiles();
+  await writeCrawlFiles(data);
 
-  console.log("Created crawler-readable HTML, sitemap.xml, and robots.txt for production.");
+  console.log("Created crawler-readable HTML, sitemap.xml, robots.txt, and llms.txt for production.");
 };
 
 main().catch((error) => {

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import DividedColumns from "@/components/DividedColumns";
+import CommonQuestions from "@/components/home/CommonQuestions";
 import FeaturedStage from "@/components/home/FeaturedStage";
 import Hero from "@/components/home/Hero";
 import LitText from "@/components/home/LitText";
@@ -10,7 +11,7 @@ import aboutData from "@/data/aboutData.json";
 import { cx } from "@/lib/cx";
 import "@/components/home/home.css";
 
-const { hero, buildSection, growthSection } = aboutData;
+const { hero, buildSection, growthSection, faqSection } = aboutData;
 const experience = hero.introParagraphs[1].map((segment) => segment.text).join("");
 
 const About = () => {
@@ -68,6 +69,8 @@ const About = () => {
         <p className="copy mt-3 max-w-[62ch]">{growthSection.summary}</p>
         <DividedColumns items={growthSection.items} className="mt-5 md:mt-7" />
       </section>
+
+      <CommonQuestions {...faqSection} />
     </div>
   );
 };
