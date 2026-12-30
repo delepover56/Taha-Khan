@@ -8,9 +8,9 @@ const PILL_TRANSITION = { type: "spring", stiffness: 420, damping: 36 };
 
 const Header = () => (
   <header className="glass-bar sticky top-3 z-100 hidden items-center justify-between rounded-[18px] py-2 pl-3 pr-2 lg:flex">
-    <NavLink to="/" className="flex min-h-11 items-center gap-3 rounded-control pr-3">
-      <img src="/favicon.png" alt="" width="192" height="192" className="size-9" />
-      <span className="font-display text-xl font-bold text-ink">Taha Khan</span>
+    <NavLink to="/" className="neon-logo flex min-h-11 items-center gap-3 rounded-control pr-3">
+      <img src="/Images/logo.svg" alt="" width="192" height="192" className="size-9" />
+      <span className="neon-text font-display text-xl font-bold text-white">Taha Khan</span>
     </NavLink>
 
     <nav aria-label="Primary navigation">

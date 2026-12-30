@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" fill="none">
+<defs>
+<linearGradient id="t" x1="40" y1="44" x2="150" y2="150" gradientUnits="userSpaceOnUse"><stop stop-color="#a99cff"/><stop offset=".5" stop-color="#8a7cf0"/><stop offset="1" stop-color="#28cde5"/></linearGradient>
+<linearGradient id="e" x1="0" y1="0" x2="192" y2="192" gradientUnits="userSpaceOnUse"><stop stop-color="#8a7cf0"/><stop offset=".55" stop-color="#6755e8" stop-opacity=".55"/><stop offset="1" stop-color="#28cde5"/></linearGradient>
+<radialGradient id="b" cx="96" cy="88" r="104" gradientUnits="userSpaceOnUse"><stop stop-color="#6755e8" stop-opacity=".5"/><stop offset="1" stop-color="#6755e8" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="5" y="5" width="182" height="182" rx="46" fill="#080d17"/>
+<rect x="5" y="5" width="182" height="182" rx="46" fill="url(#b)" stroke="url(#e)" stroke-width="6"/>
+<g stroke="url(#t)" stroke-linecap="round" stroke-linejoin="round"><path d="M52 76V56H140V76M96 56V138M76 138H116" stroke-width="52" stroke-opacity="0.05"/><path d="M52 76V56H140V76M96 56V138M76 138H116" stroke-width="44" stroke-opacity="0.06"/><path d="M52 76V56H140V76M96 56V138M76 138H116" stroke-width="36" stroke-opacity="0.08"/><path d="M52 76V56H140V76M96 56V138M76 138H116" stroke-width="29" stroke-opacity="0.11"/><path d="M52 76V56H140V76M96 56V138M76 138H116" stroke-width="23" stroke-opacity="0.18"/><path d="M52 76V56H140V76M96 56V138M76 138H116" stroke-width="15"/></g>
+<path d="M52 76V56H140V76M96 56V138M76 138H116" stroke="#fff" stroke-opacity=".92" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
