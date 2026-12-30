@@ -39,6 +39,7 @@ src/
   assets/               Local icons
   components/           Shared parts, grouped by page or feature
   components/dialog/    The dialog used by projects and certificates
+  components/resume/    Resume sections and the certificate viewer (zoom and magnifier)
   components/home/      Hero, tech strip, and featured project showcase
   components/layout/    Header, sidebar, mobile menu, footer, page transition
   components/spotlight/ Mounts the shared spotlight

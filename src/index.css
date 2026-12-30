@@ -697,6 +697,11 @@ body:has(input:focus, textarea:focus) .mobile-menu__bubble {
   opacity: 1;
 }
 
+/* The magnifier takes the cursor's place. */
+[data-cursor-hidden] > :is(.cursor-ring, .cursor-dot) {
+  opacity: 0;
+}
+
 [data-cursor-over] > .cursor-ring {
   scale: 1.5;
   border-color: var(--color-cyan);

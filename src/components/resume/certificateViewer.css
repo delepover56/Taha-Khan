@@ -1,0 +1,165 @@
+/* Above the certificate popup (300), below the custom cursor (500). */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: grid;
+  padding: 0.875rem;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.viewer__shade {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-page) 82%, transparent);
+}
+
+.viewer__panel {
+  position: relative;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  width: 100%;
+  max-width: 72rem;
+  min-width: 0;
+  height: calc(100dvh - 1.75rem);
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+}
+
+.viewer__title {
+  display: flex;
+  align-items: center;
+  min-height: 4.25rem;
+  padding: 0.75rem 4.25rem 0.75rem 1.25rem;
+}
+
+.viewer__stage {
+  display: flex;
+  min-width: 0;
+  margin-inline: 0.75rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  border-radius: 10px;
+  background: var(--color-page);
+  touch-action: pan-x pan-y;
+}
+
+.viewer__stage[data-zoomed] {
+  cursor: grab;
+}
+
+.viewer__stage[data-lens] {
+  cursor: none;
+  touch-action: none;
+}
+
+.viewer__stage:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Auto margins centre it when it fits, and still let you scroll to every edge when it does not. */
+.viewer__sheet {
+  flex: none;
+  margin: auto;
+  background-size: 100% 100%;
+}
+
+.viewer__status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.viewer__tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.75rem;
+}
+
+.viewer__tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--color-page) 52%, transparent);
+  color: var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.viewer__tool--text {
+  padding-inline: 0.875rem;
+}
+
+.viewer__tool[aria-disabled="true"] {
+  color: var(--color-muted);
+  opacity: 0.55;
+}
+
+.viewer__tool[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--color-violet);
+  color: var(--color-white);
+}
+
+@media (hover: hover) {
+  .viewer__tool:hover:not([aria-disabled="true"]) {
+    border-color: var(--color-cyan);
+  }
+}
+
+.viewer__level {
+  min-width: 3.25rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.viewer__lens {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: clamp(9.5rem, 24vmin, 15rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--color-page);
+  background-repeat: no-repeat;
+  box-shadow:
+    0 0 0 2px var(--color-cyan),
+    0 0 26px color-mix(in srgb, var(--color-violet) 70%, transparent),
+    var(--shadow-lift);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+.viewer__lens[data-on] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewer__lens {
+    transition: none;
+  }
+}

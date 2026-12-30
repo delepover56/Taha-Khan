@@ -45,6 +45,10 @@ const CustomCursor = () => {
         "data-cursor-over",
         Boolean(event.target.closest?.(INTERACTIVE_SELECTOR))
       );
+      root.toggleAttribute(
+        "data-cursor-hidden",
+        Boolean(event.target.closest?.('[data-cursor="none"]'))
+      );
       if (!frame) frame = requestAnimationFrame(draw);
     };
     const handleDown = () => root.setAttribute("data-cursor-down", "");

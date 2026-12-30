@@ -29,3 +29,6 @@ dist-ssr
 
 # Private reference material, never commit or deploy
 Referance/
+
+# Original certificates, kept on this PC only
+certificates-original/

@@ -50,7 +50,6 @@
         "title": "Higher Diploma in Software Engineering",
         "place": "Aptech Learning Pakistan",
         "note": "Completed on February 16, 2026 with an A grade, including the DAE-CIT bridge courses. Five semesters covering front-end development, PHP and Laravel, C# and ASP.NET Core, databases, cloud, DevOps, and mobile apps, with a project for the web, PHP, .NET, and mobile stages. This is the provisional certificate.",
-        "link": "/certificates/Aptech-HDSE-Certificate.jpg",
         "linkLabel": "View Certificate",
         "skills": [
           "JavaScript",
@@ -62,7 +61,13 @@
           "C#",
           "ASP.NET Core",
           "Flutter"
-        ]
+        ],
+        "image": {
+          "src": "/certificates/aptech-hdse-certificate.webp",
+          "width": 995,
+          "height": 1327,
+          "alt": "Provisional certificate from Aptech Learning awarding Muhammad Taha Khan the Higher Diploma in Software Engineering with DAE-CIT Bridge Courses on 16 February 2026, grade A"
+        }
       },
       {
         "id": "freecodecamp-front-end-development-libraries-v9",
@@ -115,8 +120,13 @@
         "title": "Experience Certificate, Senior WordPress Developer",
         "place": "RAWD Tech Solutions",
         "note": "Confirms my employment as Senior WordPress Developer in the Production Department from February 10, 2024 to March 15, 2026.",
-        "link": "/certificates/RAWD-Experience-Certificate.pdf",
-        "linkLabel": "View Certificate"
+        "linkLabel": "View Certificate",
+        "image": {
+          "src": "/certificates/rawd-experience-certificate.webp",
+          "width": 1500,
+          "height": 2122,
+          "alt": "Letter from RAWD Tech Solutions dated 6 July 2026, confirming that Muhammad Taha Khan worked there as Senior WordPress Developer from 10 February 2024 to 15 March 2026"
+        }
       }
     ]
   },
