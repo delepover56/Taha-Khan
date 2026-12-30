@@ -73,7 +73,7 @@ const FileStack = ({
       strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={`transition-all duration-300 ${isHovered ? "stroke-[#ffffff]" : "stroke-[#009b39]"} ${className ?? ""}`}
+      className={`transition-all duration-300 ${isHovered ? "stroke-white" : "stroke-violet"} ${className ?? ""}`}
       initial="normal"
       animate={isHovered ? "animate" : "normal"}
     >

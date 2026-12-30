@@ -1,0 +1,496 @@
+/* Hero: my work standing in front of one strong light. Entrances are CSS, so they need no script. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  padding: 1.75rem 1.25rem 0;
+  container-type: inline-size;
+}
+
+.hero__light {
+  position: absolute;
+  z-index: -2;
+  left: 50%;
+  bottom: -12rem;
+  width: 46rem;
+  aspect-ratio: 1;
+  margin-left: -23rem;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-violet) 42%, var(--color-white)),
+    color-mix(in srgb, var(--color-violet) 82%, var(--color-white)) 14%,
+    var(--color-violet) 30%,
+    color-mix(in srgb, var(--color-violet) 42%, transparent) 54%,
+    transparent 82%
+  );
+  animation: light-in 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--color-white);
+}
+
+.hero__title span {
+  display: block;
+}
+
+.hero__hello {
+  font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+.hero__name {
+  font-size: min(14cqw, 5.5rem);
+  line-height: 1.16;
+}
+
+.hero__copy {
+  margin-top: 1rem;
+}
+
+.hero__screens {
+  position: relative;
+  height: 15.5rem;
+  margin: 2rem -1.25rem 0;
+  perspective: 1200px;
+}
+
+.hero__screen {
+  position: absolute;
+  aspect-ratio: 16 / 10;
+}
+
+.hero__pose {
+  height: 100%;
+  transform: rotate(var(--tilt));
+  animation: screen-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--wait, 0ms);
+}
+
+.hero__pose img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--color-white) 34%, transparent);
+  box-shadow: var(--shadow-screen);
+}
+
+.hero__screen--lead {
+  --tilt: -4deg;
+  z-index: 2;
+  width: min(78%, 26rem);
+  left: 50%;
+  top: 12%;
+  margin-left: calc(min(78%, 26rem) / -2);
+}
+
+.hero__screen--left {
+  --tilt: -13deg;
+  --wait: 80ms;
+  width: min(64%, 21rem);
+  left: -18%;
+  top: 20%;
+}
+
+.hero__screen--right {
+  --tilt: 11deg;
+  --wait: 140ms;
+  width: min(64%, 21rem);
+  right: -20%;
+  top: 0;
+}
+
+.hero__screen--left img,
+.hero__screen--right img {
+  filter: brightness(0.66) saturate(0.9);
+}
+
+html:not([data-booted]) .hero * {
+  animation-play-state: paused;
+}
+
+@keyframes light-in {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes screen-in {
+  from {
+    transform: translateY(46%) rotate(calc(var(--tilt) - 16deg));
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero {
+    grid-template-rows: auto 1fr;
+    height: clamp(35rem, calc(100svh - 6.75rem), 44rem);
+    padding: clamp(1.75rem, 3.4vw, 3rem);
+  }
+
+  .hero__name {
+    font-size: min(12.6cqw, 7.5rem);
+    line-height: 1.12;
+  }
+
+  .hero__copy {
+    align-self: end;
+    width: max(35cqw, 17.5rem);
+    margin-top: 0;
+  }
+
+  .hero__light {
+    left: 68%;
+    bottom: -34%;
+    width: 60rem;
+    margin-left: -30rem;
+  }
+
+  .hero__screens {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    height: auto;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .hero__screen--lead {
+    width: 55%;
+    left: auto;
+    right: -5%;
+    top: auto;
+    bottom: 7%;
+    margin: 0;
+  }
+
+  .hero__screen--left {
+    --tilt: -9deg;
+    width: 35%;
+    left: 38%;
+    top: 30%;
+  }
+
+  .hero__screen--right {
+    --tilt: 9deg;
+    width: 40%;
+    right: -12%;
+    top: 21%;
+  }
+}
+
+/* Tech strip */
+.strip {
+  overflow: hidden;
+  mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.strip__track {
+  display: flex;
+  width: max-content;
+  animation: strip-slide 52s linear infinite;
+}
+
+.strip__track ul {
+  display: flex;
+  flex: none;
+}
+
+.strip:hover .strip__track,
+.strip:not([data-seen]) .strip__track {
+  animation-play-state: paused;
+}
+
+@keyframes strip-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip {
+    mask: none;
+  }
+
+  .strip__track {
+    width: auto;
+  }
+
+  .strip__track ul {
+    flex: 1;
+    flex-wrap: wrap;
+  }
+
+  .strip__track ul + ul {
+    display: none;
+  }
+}
+
+/* Words brighten once. They are readable before it starts, and if it never does. */
+.lit-text > span {
+  color: var(--color-muted);
+}
+
+.lit-text[data-seen] > span {
+  color: var(--color-ink);
+  transition: color 500ms ease calc(var(--i) * 26ms);
+}
+
+/* Featured work: a swipe row by default. */
+.stage__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.stage__track {
+  display: flex;
+  gap: 0.875rem;
+  margin-inline: -1rem;
+  padding: 0.25rem 1rem 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1rem;
+  scrollbar-width: none;
+}
+
+.stage__slide {
+  flex: 0 0 min(84vw, 23rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  scroll-snap-align: start;
+}
+
+.stage__glow,
+.stage__nav {
+  display: none;
+}
+
+.stage__screen {
+  aspect-ratio: 16 / 10;
+}
+
+.stage__screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.stage__name {
+  padding: 1.125rem 1.125rem 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.stage__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0.5rem 1.125rem 1.125rem;
+}
+
+.stage__info > :last-child {
+  margin-top: auto;
+}
+
+/* Desktop with a mouse: one project holds the stage at a time.
+   Slides make no stacking context, so every screen stays above every light. */
+.stage[data-mode="stage"] {
+  height: calc(var(--count) * 82svh);
+}
+
+[data-mode="stage"] .stage__pin {
+  position: sticky;
+  top: 6rem;
+  height: calc(100svh - 7.25rem);
+  min-height: 34rem;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  container-type: size;
+}
+
+[data-mode="stage"] .stage__heading {
+  position: absolute;
+  z-index: 5;
+  inset: 1.25rem 1.75rem auto;
+}
+
+[data-mode="stage"] .stage__heading h2 {
+  font-size: 1.25rem;
+}
+
+[data-mode="stage"] .stage__track {
+  position: absolute;
+  inset: 0;
+  display: block;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+[data-mode="stage"] .stage__slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  isolation: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+[data-mode="stage"] .stage__slide:not(:first-child) {
+  visibility: hidden;
+}
+
+[data-mode="stage"] .stage__slide::before,
+[data-mode="stage"] .stage__slide::after {
+  content: none;
+}
+
+[data-mode="stage"] .stage__glow {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    62cqw 62cqh at 50% 54%,
+    color-mix(in srgb, var(--light) 78%, var(--color-white)),
+    var(--light) 34%,
+    color-mix(in srgb, var(--light) 26%, var(--color-page)) 76%,
+    color-mix(in srgb, var(--color-surface) 60%, var(--color-page)) 125%
+  );
+}
+
+[data-mode="stage"] .stage__name {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 calc(73cqh - 0.24em);
+  padding: 0;
+  text-align: center;
+  white-space: nowrap;
+  font-weight: 800;
+  font-size: min(calc(158cqw / var(--letters)), 22cqh, 9.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  color: var(--color-white);
+}
+
+[data-mode="stage"] .stage__screen {
+  position: absolute;
+  z-index: 2;
+  top: 27cqh;
+  left: 50%;
+  width: min(72cqw, 78cqh);
+  margin-left: calc(min(72cqw, 78cqh) / -2);
+}
+
+[data-mode="stage"] .stage__screen img {
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--color-white) 38%, transparent);
+  box-shadow: var(--shadow-screen);
+}
+
+[data-mode="stage"] .stage__info {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0;
+  flex-direction: row;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 5rem 1.75rem 3.75rem;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--color-page) 88%, transparent) 46%);
+}
+
+[data-mode="stage"] .stage__info p {
+  max-width: 48ch;
+  color: var(--color-ink);
+}
+
+[data-mode="stage"] .stage__nav {
+  position: absolute;
+  z-index: 5;
+  inset: auto 1.75rem 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+@media (max-width: 1279px) {
+  [data-mode="stage"] .stage__screen {
+    width: min(62cqw, 78cqh);
+    margin-left: calc(min(62cqw, 78cqh) / -2);
+  }
+}
+
+.stage__nav button {
+  position: relative;
+  flex: 1;
+  min-height: 2.75rem;
+}
+
+.stage__nav button::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 1.5px) 0 auto;
+  height: 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--color-white) 26%, transparent);
+  transition: background-color 220ms ease;
+}
+
+.stage__nav button:hover::after {
+  background: color-mix(in srgb, var(--color-white) 60%, transparent);
+}
+
+.stage__nav button[aria-current]::after {
+  background: var(--color-white);
+}
+
+.stage__nav button:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-inline: 2rem;
+  }
+
+  .hero__screens {
+    height: 20rem;
+    margin-inline: -2rem;
+  }
+
+  .stage__track {
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero {
+    padding: clamp(1.75rem, 3.4vw, 3rem);
+  }
+
+  .hero__screens {
+    height: auto;
+    margin: 0;
+  }
+}

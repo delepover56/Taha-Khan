@@ -1,0 +1,74 @@
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 1.75rem;
+  padding-left: 1.875rem;
+}
+
+/* The line draws itself down the first time it is seen. */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0.5rem;
+  bottom: 0.25rem;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--color-cyan), var(--color-violet) 60%, transparent);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform 1.1s var(--ease-settle);
+}
+
+.timeline[data-seen]::before {
+  transform: none;
+}
+
+.timeline__item {
+  position: relative;
+}
+
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  left: -1.875rem;
+  top: 0.3rem;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-cyan);
+  border-radius: 50%;
+  background: var(--color-page);
+}
+
+.skills__group[data-seen] .chip {
+  animation: chip-glint 900ms ease calc(var(--i) * 70ms) backwards;
+}
+
+@keyframes chip-glint {
+  30% {
+    border-color: var(--color-cyan);
+    background-color: color-mix(in srgb, var(--color-violet) 42%, transparent);
+  }
+}
+
+.download {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.download::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -8rem;
+  bottom: -20rem;
+  width: 38rem;
+  height: 32rem;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-violet) 88%, transparent),
+    color-mix(in srgb, var(--color-violet) 34%, transparent) 52%,
+    transparent
+  );
+}

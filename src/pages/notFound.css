@@ -1,0 +1,58 @@
+.lost {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 100dvh;
+  padding: 2rem 1.25rem;
+  overflow: hidden;
+  outline: none;
+}
+
+.lost__light {
+  position: absolute;
+  z-index: -2;
+  left: 50%;
+  top: 40%;
+  width: min(150vw, 74rem);
+  aspect-ratio: 1.5;
+  translate: -50% -50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-violet) 80%, var(--color-white)),
+    var(--color-violet) 24%,
+    color-mix(in srgb, var(--color-violet) 34%, transparent) 58%,
+    transparent
+  );
+}
+
+.lost__code {
+  display: flex;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: min(44vw, 52svh, 26rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--color-white);
+}
+
+/* The page rises in front of the number and hides its feet. */
+.lost__copy {
+  width: 100%;
+  max-width: 46rem;
+  margin-top: -0.75rem;
+  padding: 1.75rem 1.5rem 2rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: color-mix(in srgb, var(--color-page) 90%, transparent);
+  backdrop-filter: blur(14px);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .lost__copy {
+    margin-top: max(-7rem, -13svh);
+    padding: 2rem 2.5rem 2.25rem;
+  }
+}

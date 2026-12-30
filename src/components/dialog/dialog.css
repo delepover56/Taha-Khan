@@ -1,0 +1,58 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 0.875rem;
+}
+
+.dialog__shade {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-page) 82%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+/* .spot.dialog__panel: the spotlight sets position too, so this has to win. */
+.spot.dialog__panel {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 44rem;
+  max-height: calc(100dvh - 1.75rem);
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  transform-origin: 0 0;
+}
+
+.dialog__scroll {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dialog__close {
+  position: absolute;
+  z-index: 4;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-white) 26%, transparent);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--color-page) 86%, transparent);
+  color: var(--color-ink);
+  transition: border-color 200ms ease;
+}
+
+@media (hover: hover) {
+  .dialog__close:hover {
+    border-color: var(--color-cyan);
+  }
+}

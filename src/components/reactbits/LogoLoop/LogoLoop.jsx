@@ -4,7 +4,7 @@ const LogoLoop = ({ items = [], className = "" }) => {
   return (
     <div
       className={[
-        "relative overflow-hidden rounded-2xl border border-[#00ff5e1f] bg-[#0b140d] py-4",
+        "relative overflow-hidden rounded-2xl border border-line bg-surface py-4",
         className,
       ].join(" ")}
     >
@@ -12,7 +12,7 @@ const LogoLoop = ({ items = [], className = "" }) => {
         {repeatedItems.map((item, index) => (
           <div
             key={`${item.label}-${index}`}
-            className="flex min-w-24 items-center justify-center rounded-full border border-[#00ff5e22] bg-[#06180f] px-4 py-2 text-[#9fffbf]"
+            className="flex min-w-24 items-center justify-center rounded-full border border-line bg-page px-4 py-2 text-ink"
           >
             {item.icon && (
               <img
@@ -24,7 +24,7 @@ const LogoLoop = ({ items = [], className = "" }) => {
                 decoding="async"
               />
             )}
-            <span className="poppins type-caption uppercase tracking-[0.24em]">
+            <span className="text-sm">
               {item.label}
             </span>
           </div>

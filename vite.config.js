@@ -12,6 +12,8 @@ export default defineConfig({
       },
     }),
   ],
+  // Read by scripts/prerender-site.mjs after the build, then removed.
+  build: { manifest: true },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

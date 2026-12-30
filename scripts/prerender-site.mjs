@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -11,6 +11,7 @@ import {
   getRobotsContent,
   serializeStructuredData,
 } from "../src/seo/siteMetadata.js";
+import { LEAD_IMAGE_SIZES, projectImage } from "../src/lib/projects.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(__dirname, "..");
@@ -338,7 +339,7 @@ const injectHeadMetadata = (html, page, projectsData) => {
   <style data-prerender-page>
     #root:has(.crawler-page) {
       min-height: 100vh;
-      background: #050a08;
+      background: #080d17;
       overflow: hidden;
     }
 
@@ -348,7 +349,7 @@ const injectHeadMetadata = (html, page, projectsData) => {
       max-width: 980px;
       margin: 0 auto;
       padding: 32px 20px;
-      color: #effff3;
+      color: #f3f5f8;
       font-family: Arial, sans-serif;
       line-height: 1.6;
     }
@@ -367,7 +368,7 @@ const injectHeadMetadata = (html, page, projectsData) => {
     }
 
     .crawler-page a {
-      color: #00ff5e;
+      color: #28cde5;
     }
   </style>
   <noscript>
@@ -392,6 +393,49 @@ const injectHeadMetadata = (html, page, projectsData) => {
   );
   output = output.replace("</head>", `${crawlerStyle}\n</head>`);
   return output;
+};
+
+const PAGE_MODULES = {
+  "/": "src/pages/About.jsx",
+  "/resume": "src/pages/Resume.jsx",
+  "/portfolio": "src/pages/Portfolio.jsx",
+  "/contact": "src/pages/Contact.jsx",
+  "/404": "src/pages/NotFound.jsx",
+};
+
+// Each page is a lazy chunk. Naming it in the HTML saves waiting for the main bundle to ask for it.
+const injectPageAssets = (html, route, manifest, leadProject) => {
+  const scripts = new Set();
+  const styles = new Set();
+
+  const collect = (key) => {
+    const chunk = manifest[key];
+    if (!chunk || chunk.isEntry || scripts.has(chunk.file)) return;
+    scripts.add(chunk.file);
+    chunk.css?.forEach((file) => styles.add(file));
+    chunk.imports?.forEach(collect);
+  };
+  collect(PAGE_MODULES[route]);
+
+  const imageSizes = { "/": LEAD_IMAGE_SIZES.home, "/portfolio": LEAD_IMAGE_SIZES.portfolio }[route];
+  const image = imageSizes
+    ? `<link rel="preload" as="image" fetchpriority="high" imagesrcset="${projectImage(leadProject).srcSet}" imagesizes="${imageSizes}">`
+    : "";
+
+  const tags = [
+    image,
+    ...Array.from(scripts, (file) => `<link rel="modulepreload" crossorigin href="/${file}">`),
+    ...Array.from(styles, (file) => `<link rel="stylesheet" crossorigin href="/${file}">`),
+  ];
+  return html.replace("</head>", `  ${tags.filter(Boolean).join("\n  ")}\n</head>`);
+};
+
+const readManifest = async () => {
+  const folder = path.join(distDir, ".vite");
+  const manifest = JSON.parse(await readFile(path.join(folder, "manifest.json"), "utf8"));
+  // Only needed here. It should not be deployed.
+  await rm(folder, { recursive: true });
+  return manifest;
 };
 
 const routeOutputTargets = (route) => {
@@ -450,6 +494,7 @@ const writeCrawlFiles = async () => {
 };
 
 const main = async () => {
+  const manifest = await readManifest();
   const [indexHtml, aboutData, resumeData, projectsData, contactData, sideInfoBox] =
     await Promise.all([
       readFile(path.join(distDir, "index.html"), "utf8"),
@@ -471,7 +516,8 @@ const main = async () => {
   await Promise.all(
     ROUTES_TO_PRERENDER.map(async (route) => {
       const page = PAGE_METADATA[route];
-      const html = injectHeadMetadata(indexHtml, page, projectsData).replace(
+      const head = injectHeadMetadata(indexHtml, page, projectsData);
+      const html = injectPageAssets(head, route, manifest, projectsData[0]).replace(
         /<div id="root">\s*<\/div>/,
         `<div id="root">\n${renderSnapshot(route, data)}\n  </div>`
       );

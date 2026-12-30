@@ -1,56 +1,34 @@
-import { StarBorder } from "@/components/reactbits";
-import { A11y, FreeMode, Keyboard } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
-import "swiper/css/free-mode";
-import "./projectFilters.css";
+import * as m from "motion/react-m";
 
-const ProjectFilters = ({ filters = [], activeFilter, onFilterChange, counts = {} }) => {
+const PILL_TRANSITION = { type: "spring", stiffness: 420, damping: 36 };
+
+const ProjectFilters = ({ filters, activeFilter, onFilterChange, counts }) => {
+  const handleClick = (event, filter) => {
+    onFilterChange(filter);
+    // On a phone, a half-hidden tab slides fully into view.
+    event.currentTarget.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  };
+
   return (
-    <Swiper
-      modules={[A11y, FreeMode, Keyboard]}
-      slidesPerView="auto"
-      spaceBetween={12}
-      freeMode={{ enabled: true, momentum: true }}
-      grabCursor
-      loop={false}
-      keyboard={{ enabled: true, onlyInViewport: true }}
-      a11y={{
-        enabled: true,
-        containerMessage: "Project filters",
-        slideLabelMessage: "Filter {{index}} of {{slidesLength}}",
-      }}
-      observer
-      observeParents
-      watchOverflow
-      className="project-filters-swiper"
-      role="group"
-      aria-label="Filter projects"
-    >
-      {filters.map((filter) => {
-        const isActive = activeFilter === filter;
-        const count = counts[filter] ?? 0;
-
-        return (
-          <SwiperSlide key={filter}>
-            <StarBorder
-              type="button"
-              aria-pressed={isActive}
-              onClick={() => onFilterChange(filter)}
-              className={[
-                "poppins-semibold rounded-full text-[10px] uppercase tracking-[0.24em] transition-colors duration-200 sm:text-[11px]",
-                isActive
-                  ? "text-white shadow-[0_0_18px_rgba(0,255,94,0.18)]"
-                  : "text-[#9fffbf] hover:text-white",
-              ].join(" ")}
-              contentClassName="min-h-10 whitespace-nowrap px-4 py-2 sm:px-5"
-            >
-              {filter} ({count})
-            </StarBorder>
-          </SwiperSlide>
-        );
-      })}
-    </Swiper>
+    <div className="work-tabs spot card">
+      <div role="group" aria-label="Filter projects" className="work-tabs__scroll">
+        {filters.map((filter) => (
+          <button
+            key={filter}
+            type="button"
+            aria-pressed={activeFilter === filter}
+            onClick={(event) => handleClick(event, filter)}
+            className="work-tab raised-link"
+          >
+            {activeFilter === filter ? (
+              <m.span layoutId="filter-pill" transition={PILL_TRANSITION} className="raised-pill" />
+            ) : null}
+            {filter}
+            <span className="work-tab__count">{counts[filter]}</span>
+          </button>
+        ))}
+      </div>
+    </div>
   );
 };
 

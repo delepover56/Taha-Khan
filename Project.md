@@ -2,7 +2,7 @@
 
 ## PROJECT OVERVIEW
 
-This project is a **personal developer portfolio** built with modern React and Vite. It showcases my skills, experience, and projects through a visually immersive, dark-neon interface with smooth interactions and responsive layouts.
+This project is a **personal developer portfolio** built with modern React and Vite. It showcases my skills, experience, and projects through a visually immersive, dark interface lit by one violet light with smooth interactions and responsive layouts.
 
 The portfolio is designed as a **Single Page Application** with routed sections such as About, Projects, Resume, and Contact. The focus is on clean UI, strong visual identity, and modern front-end best practices rather than backend complexity.
 
@@ -14,29 +14,35 @@ This is my **first major React.js project**, marking my transition from static H
 
 ### Core Aesthetic
 - Dark mode only
-- Neon green cyber-inspired theme
-- Glassmorphism cards with blur and transparency
-- Rounded corners and soft glow shadows
-- Subtle hover animations and micro-interactions
+- Glass surfaces on a deep navy page
+- One strong violet light as the main visual idea: it sits behind the hero and follows the pointer
+- Projects get the most visual attention
 
 ### Colors
-- Primary Neon Green: `#00ff5e`
-- Deep Background Green: `#053a00`
-- Card Background: `#0f0f0f85` to `#0f0f0fb7`
-- Borders: `rgba(0, 255, 94, 0.4–0.6)`
-- Shadows: neon green glow variants
+Defined once as Tailwind `@theme` tokens in `src/index.css`. Components use the tokens, never loose hex values.
+
+| Token | Value | Use |
+|---|---|---|
+| `page` | `#080D17` | Page background |
+| `surface` | `#151E31` | Raised surfaces |
+| `line` | `#25334A` | Borders |
+| `muted` | `#A8B3C5` | Secondary text |
+| `ink` | `#F3F5F8` | Main text |
+| `white` | `#FFFFFF` | Large display text |
+| `violet` | `#6755E8` | Fills and glows, not small text |
+| `cyan` | `#28CDE5` | Focus, highlights, links |
+| `danger` | `#FF9D96` | Form errors |
 
 ### Typography
-Custom fonts loaded via `@font-face`:
-- Poppins (full weight range)
-- Roboto & Roboto Slab
-- Lilita One
-- Merienda
+Self-hosted WOFF2 files:
+- Headings: Merienda (variable, 400 to 800)
+- Body text: Poppins (400, 500, 600)
 
-Typography usage:
-- Headings: Merienda, Roboto Slab
-- Body text: Poppins
-- Emphasis through weight and color, not clutter
+### Motion
+- `src/lib/spotlight.js` runs the one shared spotlight. It writes CSS variables, so moving the pointer never re-renders React. Add the `spot` class to make an element react to it.
+- Motion handles components, dialogs, filters, and page changes. GSAP ScrollTrigger only runs the homepage project showcase. Never use both on one element.
+- Easing: `--ease-settle` for most things, `--ease-drawer` for the menu and closing dialogs.
+- Reduced motion turns off the spotlight, custom cursor, and scroll showcase. Content is readable even if an animation never runs.
 
 ---
 
@@ -44,15 +50,15 @@ Typography usage:
 
 ### Core
 - **React 19**
-- **Framer Motion v12.23.26**
+- **Motion v12**
 - **Vite**
 - **React Router v7**
 - **Tailwind CSS v4**
 
 ### UI & Animation
-- **Swiper.js** (project carousel)
-- **Motion** (animations)
-- Custom hover & transition effects via Tailwind + CSS
+- **Motion** (components, dialogs, page changes)
+- **GSAP ScrollTrigger** (homepage project showcase)
+- Custom hover and transition effects via Tailwind + CSS
 
 ### Forms & Utilities
 - **React Hook Form**
@@ -70,8 +76,8 @@ Typography usage:
 - Single Page Application (SPA)
 - Route-based rendering using `<Outlet />`
 - Layout-driven structure:
-  - Global animated background
-  - Header and Mobile Header
+  - Global background and shared spotlight
+  - Header and floating mobile menu
   - Personal info sidebar
   - Routed content area
   - Footer
@@ -93,13 +99,13 @@ Typography usage:
 
 ### Projects
 - Portfolio overview
-- Swiper-based project slider
-- Visual-first project presentation
+- Filters with gliding cards
+- Project details in a dialog that opens from the card
 
 ### Resume
-- Education timeline
-- Experience cards
-- Skill progress indicators
+- Experience and education timelines
+- Certifications with details in a dialog
+- Skills grouped by area
 - Knowledge tags:
   - HTML, CSS, JavaScript
   - React.js, Tailwind CSS

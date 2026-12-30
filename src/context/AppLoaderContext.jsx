@@ -21,8 +21,16 @@ const waitForImage = (src) =>
     }
   });
 
+const waitForFonts = () =>
+  document.fonts
+    ? Promise.all([
+        document.fonts.load('700 1rem "Merienda"'),
+        document.fonts.load('400 1rem "Poppins"'),
+      ]).catch(() => {})
+    : Promise.resolve();
+
 const waitForCriticalAssets = () =>
-  Promise.all(getCriticalImageSources().map(waitForImage));
+  Promise.all([waitForFonts(), ...getCriticalImageSources().map(waitForImage)]);
 
 const withTimeout = (promise, timeoutMs) =>
   Promise.race([

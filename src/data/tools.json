@@ -1,0 +1,13 @@
+[
+  { "name": "React", "icon": "/Images/Icons/React.svg" },
+  { "name": "JavaScript", "icon": "/Images/Icons/JavaScript.svg" },
+  { "name": "Tailwind CSS", "icon": "/Images/Icons/Tailwind.svg" },
+  { "name": "Shopify", "icon": "/Images/Icons/Shopify.svg" },
+  { "name": "WordPress", "icon": "/Images/Icons/WordPress.svg" },
+  { "name": "Vite", "icon": "/Images/Icons/Vite.svg" },
+  { "name": "Node.js", "icon": "/Images/Icons/Node-js.svg" },
+  { "name": "Express.js", "icon": "/Images/Icons/Express-js.svg" },
+  { "name": "MongoDB", "icon": "/Images/Icons/MongoDB.svg" },
+  { "name": "HTML", "icon": "/Images/Icons/HTML.svg" },
+  { "name": "CSS", "icon": "/Images/Icons/CSS.svg" }
+]

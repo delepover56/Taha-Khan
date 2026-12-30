@@ -1,8 +1,8 @@
 # Taha Khan Portfolio
 
-A modern developer portfolio built with React, Vite, Tailwind CSS, Motion, Swiper, EmailJS, and custom ReactBits-inspired UI components.
+A modern developer portfolio built with React, Vite, Tailwind CSS, Motion, GSAP, and EmailJS.
 
-The site keeps a dark green cyber-glassmorphism identity and presents profile information, featured work, resume details, and a secured contact form across a responsive two-column layout.
+The site is dark only, with glass surfaces, a violet and cyan palette, and one light that follows the pointer. It presents profile information, featured work, resume details, and a secured contact form across a responsive two-column layout.
 
 ## Live Site
 
@@ -11,10 +11,12 @@ Production: [https://taha-khan.vercel.app/](https://taha-khan.vercel.app/)
 ## Features
 
 - Responsive portfolio layout with preserved desktop sidebar identity
-- About/Home page with flagship hero, focus cards, SpotlightCard surfaces, and MagicBento-style skills
-- Projects page with Swiper carousel, filters, project metadata, lazy-loaded screenshots, and accessible CTAs
-- Resume page with experience, education, skills, current learning, and resume download CTA
-- Contact page with EmailJS integration and visual-only polished form presentation
+- Home page with a lit hero, a tech strip, and a scroll showcase for featured projects (a swipe row on phones)
+- Portfolio page with animated filters and project details that open from the card you clicked
+- Resume page with experience, certifications, education, skills, current learning, and resume download
+- Contact page with a validated, spam-protected EmailJS form
+- One shared spotlight that follows the mouse or finger and lights nearby card edges
+- Floating mobile menu
 - Real app preloader that waits for route, font, image, and icon readiness without fake timeouts
 - Static display content extracted into `src/data`
 - Reduced-motion-aware animations and accessible focus states
@@ -24,34 +26,38 @@ Production: [https://taha-khan.vercel.app/](https://taha-khan.vercel.app/)
 - React 19
 - Vite 7
 - Tailwind CSS 4
-- Motion
+- Motion (components, dialogs, page changes)
+- GSAP ScrollTrigger (homepage project showcase only)
 - React Router
-- Swiper
 - React Hook Form
 - EmailJS
-- MUI Icons
-- Custom ReactBits-style components
 
 ## Project Structure
 
 ```txt
 src/
-  animations/          Motion presets shared across pages
-  assets/              Local icons and visual assets
-  components/          Layout, cards, carousel, preloader, and UI components
-  components/reactbits Local ReactBits-style components and wrappers
-  context/             App loading/data context
-  data/                Static portfolio content
-  pages/               Route pages: About, Resume, Projects, Contact
+  assets/               Local icons
+  components/           Shared parts, grouped by page or feature
+  components/dialog/    The dialog used by projects and certificates
+  components/home/      Hero, tech strip, and featured project showcase
+  components/layout/    Header, sidebar, mobile menu, footer, page transition
+  components/spotlight/ Mounts the shared spotlight
+  context/              App loading/data context
+  data/                 Static portfolio content
+  lib/                  Spotlight engine, project helpers, email sending, hooks
+  pages/                Route pages: About, Resume, Portfolio, Contact, 404
+  index.css             Colour, type, and spacing tokens, plus shared classes
+scripts/
+  prerender-site.mjs    Writes page HTML, metadata, sitemap, and robots.txt after a build
 ```
 
 ## Routes
 
 ```txt
-/          About / Home
-/resume    Resume
-/projects  Projects
-/contact   Contact
+/           About / Home
+/resume     Resume
+/portfolio  Projects (/projects redirects here)
+/contact    Contact
 ```
 
 ## Getting Started
@@ -128,6 +134,9 @@ Most static display content lives in `src/data`:
 - `projectsData.json`
 - `contactData.json`
 - `sideInfoBox.json`
+- `tools.json`
+
+Each project image needs two smaller copies beside it, ending in `-480.webp` and `-960.webp`.
 
 Keep these files as plain JSON only. JSX, functions, icons, handlers, and validation logic should stay in React components.
 

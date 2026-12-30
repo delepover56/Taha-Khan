@@ -1,99 +1,85 @@
-import { useEffect, useState } from "react";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-} from "motion/react";
+import { useEffect, useRef } from "react";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 
 const INTERACTIVE_SELECTOR =
-  'a, button, input, textarea, select, summary, [role="button"], [data-cursor="interactive"], .swiper';
+  'a, button, input, textarea, select, summary, [role="button"], [data-cursor="interactive"]';
+const RING_EASE = 0.28;
 
 const CustomCursor = () => {
-  const shouldReduceMotion = useReducedMotion();
-  const [supportsCustomCursor, setSupportsCustomCursor] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-  const [isInteractive, setIsInteractive] = useState(false);
-  const [isPressed, setIsPressed] = useState(false);
-  const pointerX = useMotionValue(-100);
-  const pointerY = useMotionValue(-100);
-  const glowX = useSpring(pointerX, { stiffness: 420, damping: 32, mass: 0.35 });
-  const glowY = useSpring(pointerY, { stiffness: 420, damping: 32, mass: 0.35 });
+  const rootRef = useRef(null);
+  const isEnabled = useMediaQuery(
+    "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+  );
 
   useEffect(() => {
-    const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const updateSupport = () => {
-      setSupportsCustomCursor(finePointerQuery.matches && !shouldReduceMotion);
+    if (!isEnabled) return undefined;
+
+    const root = rootRef.current;
+    const [ring, dot] = root.children;
+    const pointer = { x: -100, y: -100 };
+    const trail = { x: -100, y: -100 };
+    let frame = 0;
+
+    const draw = () => {
+      trail.x += (pointer.x - trail.x) * RING_EASE;
+      trail.y += (pointer.y - trail.y) * RING_EASE;
+      // `translate`, not `transform`: the hover `scale` would multiply a transform's position.
+      dot.style.translate = `${pointer.x}px ${pointer.y}px`;
+      ring.style.translate = `${trail.x}px ${trail.y}px`;
+
+      const isSettled =
+        Math.abs(pointer.x - trail.x) + Math.abs(pointer.y - trail.y) < 0.2;
+      frame = isSettled ? 0 : requestAnimationFrame(draw);
     };
 
-    updateSupport();
-    finePointerQuery.addEventListener("change", updateSupport);
-
-    return () => finePointerQuery.removeEventListener("change", updateSupport);
-  }, [shouldReduceMotion]);
-
-  useEffect(() => {
-    if (!supportsCustomCursor) {
-      document.documentElement.classList.remove("custom-cursor-enabled");
-      return undefined;
-    }
+    const handleMove = (event) => {
+      if (event.pointerType !== "mouse") return;
+      if (!root.hasAttribute("data-cursor-on")) {
+        trail.x = event.clientX;
+        trail.y = event.clientY;
+        root.setAttribute("data-cursor-on", "");
+      }
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+      root.toggleAttribute(
+        "data-cursor-over",
+        Boolean(event.target.closest?.(INTERACTIVE_SELECTOR))
+      );
+      if (!frame) frame = requestAnimationFrame(draw);
+    };
+    const handleDown = () => root.setAttribute("data-cursor-down", "");
+    const handleUp = () => root.removeAttribute("data-cursor-down");
+    const handleLeave = () => {
+      root.removeAttribute("data-cursor-on");
+      handleUp();
+    };
 
     document.documentElement.classList.add("custom-cursor-enabled");
-
-    const handlePointerMove = (event) => {
-      pointerX.set(event.clientX);
-      pointerY.set(event.clientY);
-      setIsVisible(true);
-      setIsInteractive(Boolean(event.target.closest?.(INTERACTIVE_SELECTOR)));
-    };
-    const handlePointerLeave = () => setIsVisible(false);
-    const handlePointerDown = () => setIsPressed(true);
-    const handlePointerUp = () => setIsPressed(false);
-    const handleWindowBlur = () => {
-      setIsVisible(false);
-      setIsPressed(false);
-    };
-
-    document.addEventListener("pointermove", handlePointerMove, { passive: true });
-    document.addEventListener("pointerleave", handlePointerLeave);
-    document.addEventListener("pointerdown", handlePointerDown);
-    document.addEventListener("pointerup", handlePointerUp);
-    document.addEventListener("pointercancel", handlePointerUp);
-    window.addEventListener("blur", handleWindowBlur);
+    document.addEventListener("pointermove", handleMove, { passive: true });
+    document.addEventListener("pointerdown", handleDown);
+    document.addEventListener("pointerup", handleUp);
+    document.addEventListener("pointercancel", handleUp);
+    document.documentElement.addEventListener("pointerleave", handleLeave);
+    window.addEventListener("blur", handleLeave);
 
     return () => {
+      cancelAnimationFrame(frame);
       document.documentElement.classList.remove("custom-cursor-enabled");
-      document.removeEventListener("pointermove", handlePointerMove);
-      document.removeEventListener("pointerleave", handlePointerLeave);
-      document.removeEventListener("pointerdown", handlePointerDown);
-      document.removeEventListener("pointerup", handlePointerUp);
-      document.removeEventListener("pointercancel", handlePointerUp);
-      window.removeEventListener("blur", handleWindowBlur);
+      document.removeEventListener("pointermove", handleMove);
+      document.removeEventListener("pointerdown", handleDown);
+      document.removeEventListener("pointerup", handleUp);
+      document.removeEventListener("pointercancel", handleUp);
+      document.documentElement.removeEventListener("pointerleave", handleLeave);
+      window.removeEventListener("blur", handleLeave);
     };
-  }, [pointerX, pointerY, supportsCustomCursor]);
+  }, [isEnabled]);
 
-  if (!supportsCustomCursor) return null;
+  if (!isEnabled) return null;
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[10000]">
-      <motion.span
-        className="absolute left-0 top-0 h-9 w-9 rounded-full border border-[#00ff5e99] bg-[#00ff5e12] shadow-[0_0_18px_rgba(0,255,94,0.45),inset_0_0_10px_rgba(0,255,94,0.12)]"
-        style={{ x: glowX, y: glowY, marginLeft: -18, marginTop: -18 }}
-        animate={{
-          opacity: isVisible ? 1 : 0,
-          scale: isPressed ? 0.72 : isInteractive ? 1.55 : 1,
-        }}
-        transition={{ duration: 0.18, ease: "easeOut" }}
-      />
-      <motion.span
-        className="absolute left-0 top-0 h-2 w-2 rounded-full bg-[#00ff5e] shadow-[0_0_12px_rgba(0,255,94,0.95)]"
-        style={{ x: pointerX, y: pointerY, marginLeft: -4, marginTop: -4 }}
-        animate={{
-          opacity: isVisible ? 1 : 0,
-          scale: isPressed ? 0.55 : isInteractive ? 0.7 : 1,
-        }}
-        transition={{ duration: 0.12 }}
-      />
+    <div ref={rootRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[500]">
+      <span className="cursor-ring absolute -left-4 -top-4 size-8 rounded-full border border-white/70 bg-violet/15" />
+      <span className="cursor-dot absolute -left-1 -top-1 size-2 rounded-full bg-cyan" />
     </div>
   );
 };
