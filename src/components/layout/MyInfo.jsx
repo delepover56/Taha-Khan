@@ -1,6 +1,8 @@
 import { memo, useState } from "react";
+import { Link } from "react-router";
 import ContactIcon from "@/assets/icons/ContactIcon";
 import ProfileIcon from "@/assets/icons/ProfileIcon";
+import { preloadPage } from "@/components/layout/menuItems";
 import { SpotlightCard } from "@/components/reactbits";
 import sideInfoBox from "@/data/sideInfoBox.json";
 import { cx } from "@/lib/cx";
@@ -53,10 +55,17 @@ const MyInfo = () => {
               {profile.name}
             </p>
             <p className="mt-1 text-sm text-muted">{profile.role}</p>
-            <p className="mt-1.5 flex items-center gap-2 text-sm font-medium text-ink">
+            {/* The negative margin keeps a 44px tap area without adding space. */}
+            <Link
+              to="/contact"
+              onPointerEnter={() => preloadPage("/contact")}
+              className="group -mb-3 -mt-1.5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink"
+            >
               <span className="size-2 rounded-full bg-cyan animate-[status-pulse_2.8s_ease-in-out_infinite]" />
-              {profile.statusText}
-            </p>
+              <span className="underline decoration-cyan/60 underline-offset-4 transition-colors duration-200 group-hover:text-cyan group-hover:decoration-cyan">
+                {profile.statusText}
+              </span>
+            </Link>
           </div>
         </div>
 
