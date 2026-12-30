@@ -5,7 +5,7 @@ import "./certificateViewer.css";
 const MAX_ZOOM = 5;
 const STEP = 1.5;
 const TAP_ZOOM = 2.5;
-const LENS_POWER = 2.5;
+const LENS_POWER = 1.7;
 const LENS_STEP = 24;
 const LENS_ARROWS = {
   ArrowLeft: [-LENS_STEP, 0],
