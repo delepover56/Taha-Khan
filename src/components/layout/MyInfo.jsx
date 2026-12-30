@@ -1,4 +1,5 @@
 import { memo, useState } from "react";
+import ContactIcon from "@/assets/icons/ContactIcon";
 import ProfileIcon from "@/assets/icons/ProfileIcon";
 import { SpotlightCard } from "@/components/reactbits";
 import sideInfoBox from "@/data/sideInfoBox.json";
@@ -16,19 +17,14 @@ const ContactRow = ({ item }) => {
       href={item.href}
       target={isExternal(item.href) ? "_blank" : undefined}
       rel={isExternal(item.href) ? "noopener noreferrer" : undefined}
-      className="group flex min-h-11 items-center gap-3 py-1.5"
+      className="contact-row flex min-h-11 items-center gap-3 py-1.5"
     >
-      <ProfileIcon name={item.iconKey} className="size-5 shrink-0 text-cyan" />
+      <span className="icon-tile">
+        <ContactIcon name={item.iconKey} />
+      </span>
       <span className="min-w-0">
         <span className="block text-xs text-muted">{item.label}</span>
-        <span
-          className={cx(
-            "block truncate text-sm font-medium text-ink",
-            item.href && "transition-colors duration-200 group-hover:text-cyan"
-          )}
-        >
-          {item.value}
-        </span>
+        <span className="block truncate text-sm font-medium text-ink">{item.value}</span>
       </span>
     </Row>
   );

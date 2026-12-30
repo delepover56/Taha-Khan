@@ -335,6 +335,38 @@
       0 0 22px color-mix(in srgb, var(--color-violet) 55%, transparent);
   }
 
+  /* Contact icons: tinted violet glass, lit when their row is hovered. */
+  .icon-tile {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid color-mix(in srgb, var(--color-violet) 42%, transparent);
+    border-radius: 11px;
+    background: linear-gradient(
+      150deg,
+      color-mix(in srgb, var(--color-violet) 34%, transparent),
+      color-mix(in srgb, var(--color-violet) 12%, transparent)
+    );
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-white) 12%, transparent);
+    color: color-mix(in srgb, var(--color-violet) 48%, var(--color-white));
+    transition:
+      background-color 200ms ease,
+      box-shadow 220ms ease,
+      color 200ms ease;
+  }
+
+  @media (hover: hover) {
+    a.contact-row:hover .icon-tile {
+      background-color: var(--color-violet);
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--color-white) 34%, transparent),
+        0 0 18px color-mix(in srgb, var(--color-violet) 60%, transparent);
+      color: var(--color-white);
+    }
+  }
+
   /* Icon buttons: raised at rest, lit violet on hover. */
   .raised-tile {
     display: grid;
