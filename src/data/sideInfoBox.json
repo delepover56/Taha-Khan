@@ -2,25 +2,14 @@
   "profile": {
     "name": "M. Taha Khan",
     "role": "Front-End Developer",
-    "experience": "4+ Years of Experience",
+    "experience": "4+ Years in Web Development",
     "statusText": "Open to Work",
     "avatarSrc": "/Images/myAvatar.webp",
     "avatarAlt": "Taha Khan",
-    "intro": "Developing responsive websites and user-focused digital experiences with clean code, modern technologies, and attention to performance.",
+    "intro": "I build Shopify stores, WordPress websites, and React apps that are fast, responsive, and easy to use.",
     "resumeHref": "/Taha-Resume.pdf",
     "resumeLabel": "Download Resume"
   },
-  "stackItems": [
-    "React",
-    "JavaScript",
-    "Tailwind CSS",
-    "Technical SEO",
-    "WooCommerce",  
-    "WordPress",
-    "Shopify",
-    "HTML5",
-    "CSS3"
-],
   "contactItems": [
     {
       "label": "Phone",

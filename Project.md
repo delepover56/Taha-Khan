@@ -92,10 +92,10 @@ Self-hosted WOFF2 files:
 - Personal introduction
 - Skill focus and learning journey
 - Service-style cards:
-  - Web Development
-  - Discord Bot Development
-  - Image Editing
-  - Gaming (personal interest)
+  - Web apps (React, Node.js)
+  - Online stores (Shopify, WooCommerce)
+  - Business websites (WordPress, front-end)
+  - Speed and search (performance, technical SEO)
 
 ### Projects
 - Portfolio overview
@@ -106,10 +106,7 @@ Self-hosted WOFF2 files:
 - Experience and education timelines
 - Certifications with details in a dialog
 - Skills grouped by area
-- Knowledge tags:
-  - HTML, CSS, JavaScript
-  - React.js, Tailwind CSS
-  - Discord.js, WordPress, PHP
+- Diploma coursework is listed separately from skills used in real work
 
 ### Contact
 - Hire-focused messaging

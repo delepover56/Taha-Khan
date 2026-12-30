@@ -6,7 +6,7 @@
     "introParagraphs": [
       [
         {
-          "text": "With over 4 years of professional front-end development experience, I build responsive websites, e-commerce solutions, and modern web interfaces using "
+          "text": "I have over 4 years in web development, starting at Aptech in 2022 and working professionally since 2024. I build responsive websites, online stores, and web apps with "
         },
         {
           "text": "React",
@@ -39,7 +39,14 @@
       ],
       [
         {
-          "text": "My experience includes developing custom "
+          "text": "I currently work on "
+        },
+        {
+          "text": "Shopify",
+          "highlight": true
+        },
+        {
+          "text": " stores as an E-Commerce Web Developer at GRQ Holdings. From 2024 to 2026 I was a Senior WordPress Developer at RAWD Tech Solutions, and I still build with "
         },
         {
           "text": "WordPress",
@@ -49,173 +56,96 @@
           "text": ", "
         },
         {
-          "text": "WooCommerce",
+          "text": "Elementor",
           "highlight": true
         },
         {
           "text": ", and "
         },
         {
-          "text": "Shopify",
+          "text": "WooCommerce",
           "highlight": true
         },
         {
-          "text": " websites, converting Figma designs into responsive interfaces, implementing technical SEO, optimizing performance, and delivering accessible web experiences. I work across modern frontend development with "
+          "text": ". My own project Nexora is a full task manager built with "
         },
         {
           "text": "React",
           "highlight": true
         },
         {
-          "text": " while applying SEO best practices in both code-driven projects and WordPress using "
+          "text": ", "
         },
         {
-          "text": "Yoast SEO",
+          "text": "Node.js",
           "highlight": true
         },
         {
-          "text": " and "
+          "text": ", "
         },
         {
-          "text": "Rank Math",
+          "text": "Express",
           "highlight": true
         },
         {
-          "text": "."
+          "text": ", and "
+        },
+        {
+          "text": "MongoDB",
+          "highlight": true
+        },
+        {
+          "text": ". I hold a Higher Diploma in Software Engineering from Aptech with an A grade."
         }
       ]
     ],
     "ctaLabel": "View Projects",
     "ctaPath": "/portfolio",
-    "stackSummary": "React • WordPress • WooCommerce • Shopify • Technical SEO"
+    "stackSummary": "React • Shopify • WordPress • WooCommerce • Node.js • Technical SEO"
   },
-
-  "heroFocusCards": [
-    {
-      "title": "Front-End Development",
-      "description": "Building modern, responsive interfaces with reusable components and clean, maintainable code."
-    },
-    {
-      "title": "Responsive Design",
-      "description": "Creating layouts that deliver consistent experiences across desktop, tablet, and mobile devices."
-    },
-    {
-      "title": "CMS Development",
-      "description": "Developing WordPress, WooCommerce, and Shopify websites for business and e-commerce needs."
-    },
-    {
-      "title": "Performance & SEO",
-      "description": "Optimizing websites for speed, accessibility, Core Web Vitals, and technical SEO."
-    }
-  ],
-
   "buildSection": {
     "eyebrow": "Focus",
     "title": "What I Build",
-    "summary": "Building responsive, accessible, and performance-focused websites that combine intuitive user experiences with clean, scalable front-end development.",
-
+    "summary": "Online stores, business websites, and web apps that load fast, work on every screen, and are easy to find on Google.",
     "cards": [
       {
-        "label": "Front-End Development",
-        "title": "Modern React Interfaces",
-        "text": "Building responsive user interfaces using React, JavaScript, Tailwind CSS, and reusable component-based architecture."
+        "label": "React & Node.js",
+        "title": "Web apps",
+        "text": "React interfaces with real back ends. Nexora has accounts, protected pages, saved tasks, and image uploads, running on Node.js, Express, and MongoDB."
       },
       {
-        "label": "CMS & E-commerce",
-        "title": "WordPress, WooCommerce & Shopify",
-        "text": "Developing business websites and e-commerce solutions using WordPress, WooCommerce, Shopify, Elementor, Divi, and Liquid while delivering responsive, accessible, and production-ready user experiences."
+        "label": "Shopify & WooCommerce",
+        "title": "Online stores",
+        "text": "Shopify stores with custom Liquid sections, clear collections, and a simple path from product to checkout, like TasbeehWala. I also build WooCommerce catalogues and membership sites on WordPress."
       },
       {
-        "label": "Responsive Development",
-        "title": "Designed for Every Device",
-        "text": "Transforming Figma designs into responsive, accessible layouts that perform consistently across modern browsers and screen sizes."
+        "label": "WordPress & front-end",
+        "title": "Business websites",
+        "text": "Sites for interior design, tree services, villa rentals, and publishing, built with Elementor and Gutenberg. I also turn Figma designs into hand-coded HTML, CSS, and JavaScript."
       },
       {
-        "label": "Performance & Technical SEO",
-        "title": "Optimized for Growth",
-        "text": "Improving Core Web Vitals, page speed, accessibility, and technical SEO across React and WordPress projects using modern development practices alongside Yoast SEO and Rank Math."
+        "label": "Performance & technical SEO",
+        "title": "Speed and search",
+        "text": "Core Web Vitals, structured data, metadata, image loading, and accessibility, in code or through Rank Math and Yoast SEO on WordPress."
       }
     ]
   },
-
-  "stackSection": {
-    "eyebrow": "Technical Stack",
-    "title": "Technologies I Work With",
-    "summary": "The technologies, tools, and workflows I use to build responsive websites, interactive user interfaces, and scalable web experiences.",
-
-    "skillGroups": [
-      {
-        "label": "Frontend",
-        "title": "Modern Web Development",
-        "description": "Core technologies for building responsive and interactive web applications.",
-        "skills": [
-          "HTML5",
-          "CSS3",
-          "JavaScript (ES6+)",
-          "React"
-        ]
-      },
-      {
-        "label": "Styling & UX",
-        "title": "Responsive Interfaces",
-        "description": "Creating accessible, responsive, and user-friendly experiences across modern devices.",
-        "skills": [
-          "Tailwind CSS",
-          "Responsive Design",
-          "Accessibility",
-          "Cross-Browser Compatibility"
-        ],
-        "featured": true
-      },
-      {
-        "label": "CMS & E-commerce",
-        "title": "Business Websites",
-        "description": "Professional experience building and optimizing CMS and e-commerce platforms.",
-        "skills": [
-          "WordPress",
-          "WooCommerce",
-          "Shopify",
-          "Elementor",
-          "Divi",
-          "Liquid",
-          "Yoast SEO",
-          "Rank Math"
-        ]
-      },
-      {
-        "label": "Development Tools",
-        "title": "Workflow",
-        "description": "Tools and libraries that support my daily front-end development workflow.",
-        "skills": [
-          "Git",
-          "GitHub",
-          "Figma",
-          "Vite",
-          "React Router",
-          "React Hook Form",
-          "Swiper"
-        ]
-      }
-    ]
-  },
-
   "growthSection": {
     "eyebrow": "Continuous Learning",
     "title": "Currently Learning",
-    "summary": "I continuously expand my frontend expertise by exploring scalable React patterns, modern tooling, and production-ready development practices.",
-
+    "summary": "After my diploma and three freeCodeCamp certifications, this is what I am working on next.",
     "items": [
       {
         "title": "Advanced React",
-        "text": "Strengthening component architecture, state management, custom hooks, and scalable application patterns."
+        "text": "Component architecture, state management, custom hooks, and patterns that hold up as an app grows."
       },
       {
         "title": "Next.js & TypeScript",
-        "text": "Learning modern React frameworks and type-safe development for larger production applications."
+        "text": "Moving from TypeScript coursework to using it with Next.js in larger production apps."
       },
       {
-        "title": "Performance Engineering",
-        "text": "Deepening my understanding of rendering performance, accessibility, optimization techniques, and Core Web Vitals."
+        "title": "Performance engineering",
+        "text": "Rendering performance, Core Web Vitals, and keeping rich interfaces accessible."
       }
     ]
   }

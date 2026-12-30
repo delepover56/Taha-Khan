@@ -7,7 +7,7 @@ export const SITE = {
   language: "en",
   locale: "en_US",
   themeColor: "#080d17",
-  dateModified: "2026-07-28",
+  dateModified: "2026-12-30",
   defaultImage: "/Images/preview.png",
   defaultImageWidth: 1200,
   defaultImageHeight: 630,
@@ -28,9 +28,13 @@ export const SITE = {
     "HTML5",
     "CSS3",
     "Tailwind CSS",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
     "WordPress",
     "WooCommerce",
     "Shopify",
+    "Liquid",
     "Technical SEO",
     "Performance Optimization",
     "Accessibility",
@@ -42,9 +46,9 @@ export const PAGE_METADATA = {
   "/": {
     key: "home",
     path: "/",
-    title: "Taha Khan | Front-End Developer, React & WordPress",
+    title: "Taha Khan | Front-End Developer, React, Shopify & WordPress",
     description:
-      "M. Taha Khan is a front-end developer in Karachi building responsive React, WordPress, WooCommerce, Shopify, and technical SEO focused websites.",
+      "M. Taha Khan is a front-end developer in Karachi building Shopify stores, WordPress websites, and React apps, with a focus on speed and technical SEO.",
     breadcrumbName: "Home",
     schemaType: "ProfilePage",
     intent: "Personal profile and front-end development services overview",
@@ -55,7 +59,7 @@ export const PAGE_METADATA = {
     path: "/resume",
     title: "Resume | Taha Khan, Front-End Developer",
     description:
-      "View Taha Khan's resume with front-end development experience, web development education, React skills, CMS work, performance optimization, and technical SEO.",
+      "Taha Khan's resume: Shopify and WordPress work at GRQ Holdings and RAWD Tech Solutions, a software engineering diploma, and freeCodeCamp certifications.",
     breadcrumbName: "Resume",
     schemaType: "WebPage",
     intent: "Resume, skills, education, and professional experience",
@@ -66,7 +70,7 @@ export const PAGE_METADATA = {
     path: "/portfolio",
     title: "Portfolio Projects | Taha Khan Front-End Developer",
     description:
-      "Explore selected frontend, React, WordPress, WooCommerce, and Shopify projects by Taha Khan, focused on responsive UI, accessibility, performance, and SEO.",
+      "Projects by Taha Khan: a full-stack React task manager, a live Shopify store, WordPress business websites, and hand-coded storefronts.",
     breadcrumbName: "Portfolio",
     schemaType: "CollectionPage",
     intent: "Selected web development projects and case work",
@@ -77,7 +81,7 @@ export const PAGE_METADATA = {
     path: "/contact",
     title: "Contact Taha Khan | Front-End Developer",
     description:
-      "Contact Taha Khan for frontend development, React interfaces, WordPress, WooCommerce, Shopify websites, technical SEO, freelance work, and collaborations.",
+      "Contact Taha Khan about Shopify stores, WordPress and WooCommerce websites, React apps, technical SEO, front-end roles, and freelance work.",
     breadcrumbName: "Contact",
     schemaType: "ContactPage",
     intent: "Direct contact for front-end development work",
@@ -147,6 +151,19 @@ const personEntity = {
     availableLanguage: ["English", "Urdu"],
   },
   sameAs: SITE.socialLinks,
+  worksFor: {
+    "@type": "Organization",
+    name: "GRQ Holdings",
+  },
+  alumniOf: {
+    "@type": "EducationalOrganization",
+    name: "Aptech Learning Pakistan",
+  },
+  hasCredential: {
+    "@type": "EducationalOccupationalCredential",
+    name: "Higher Diploma in Software Engineering",
+    credentialCategory: "diploma",
+  },
   knowsAbout: SITE.skills,
   knowsLanguage: ["English", "Urdu"],
   hasOccupation: {

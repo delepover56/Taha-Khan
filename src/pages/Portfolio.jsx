@@ -23,12 +23,6 @@ const getShape = (index, total) => {
   return isLeft === (pair % 2 === 0) ? "wide" : "narrow";
 };
 
-const TITLE = (
-  <>
-    Featured <span className="whitespace-nowrap">Front-End</span> Development Projects
-  </>
-);
-
 const Strong = ({ children }) => <span className="font-medium text-ink">{children}</span>;
 
 const Portfolio = () => {
@@ -51,13 +45,12 @@ const Portfolio = () => {
 
   return (
     <section aria-labelledby="portfolio-heading" className="flex flex-col gap-5">
-      <PageIntro id="portfolio-heading" title={TITLE}>
+      <PageIntro id="portfolio-heading" title="Featured Web Development Projects">
         <p className="copy">
-          Explore a selection of projects that reflect my experience building responsive websites,
-          modern user interfaces, and e-commerce solutions. From <Strong>React</Strong> applications
-          to <Strong>WordPress</Strong>, <Strong>WooCommerce</Strong>, and <Strong>Shopify</Strong>{" "}
-          websites, each project emphasizes clean code, responsive design, accessibility,
-          performance, and technical SEO.
+          Ten projects, from a full-stack <Strong>React</Strong> and <Strong>Node.js</Strong> task
+          manager to a live <Strong>Shopify</Strong> store, <Strong>WordPress</Strong> and{" "}
+          <Strong>WooCommerce</Strong> websites, and hand-coded storefronts. Open any of them to see
+          how it was built and what the hard part was.
         </p>
       </PageIntro>
 

@@ -9,7 +9,7 @@
     "imageWidth": 1280,
     "imageHeight": 800,
     "alt": "Nexora dashboard showing task cards, progress stats, calendar insights, and workspace navigation",
-    "description": "Nexora is a full-stack task management app inspired by tools like ClickUp and Trello, built for organizing work across dashboards, filtered task views, notifications, profiles, and account-based workspaces. It uses React, Vite, Tailwind CSS, Node.js, Express, MongoDB Atlas, Cloudinary, and Gmail-powered verification emails. The main challenge was turning a static task UI into a real authenticated product with protected routes, persistent user data, task CRUD, profile updates, responsive layouts, and production deployment. We resolved it with a MERN architecture, reusable UI primitives, server-side validation, secure session cookies, MongoDB-backed task storage, avatar uploads, and a Vercel deployment split between frontend and API projects.",
+    "description": "Nexora is a full-stack task manager inspired by ClickUp and Trello, with dashboards, filtered task views, notifications, profiles, and personal accounts. The front end is React, Vite, and Tailwind CSS, and the back end is Node.js, Express, and MongoDB Atlas, with Cloudinary for avatars and Gmail for verification emails. The hard part was turning a static task screen into a real product with sign-in, protected pages, and data that stays saved. It now has secure session cookies, server-side validation, full task editing, and separate front-end and API deployments on Vercel.",
     "category": "MERN",
     "filters": [
       "MERN",
@@ -46,7 +46,7 @@
     "imageWidth": 1280,
     "imageHeight": 800,
     "alt": "Chic Lighting homepage showing the indoor lighting catalog and quote actions",
-    "description": "Chic Lighting is a multi-page indoor-lighting catalog that helps residential and commercial clients browse fixtures, compare collections, view galleries, and request quotes. It uses semantic HTML, responsive CSS, vanilla JavaScript, Swiper 11, FormSubmit, and structured SEO metadata. The main challenge was keeping large product collections, responsive sliders, search, lightboxes, and page-specific SEO consistent across many pages. We resolved it with reusable visual patterns, category-driven navigation, accessible controls, lazy-loaded media, and a lightweight serverless inquiry flow.",
+    "description": "Chic Lighting is an indoor lighting catalogue where homes and businesses can browse fixtures, compare collections, view galleries, and request a quote. It is hand-coded in HTML, CSS, and JavaScript, with Swiper 11 for sliders and FormSubmit for enquiries. The hard part was keeping large collections, search, image galleries, and SEO consistent across many pages. Shared design patterns, category navigation, accessible controls, and lazy-loaded images keep it consistent and light.",
     "category": "Frontend",
     "filters": [
       "Frontend"
@@ -76,7 +76,7 @@
     "imageWidth": 1280,
     "imageHeight": 800,
     "alt": "TasbeehWala HTML storefront homepage showing prayer essentials and smart zikr rings",
-    "description": "TasbeehWala is a multi-page storefront concept for tasbeehs, smart zikr rings, prayer mats, and Islamic accessories, with connected product categories, educational content, and newsletter capture. It uses semantic HTML, responsive CSS, vanilla JavaScript, Swiper 11, and SVG-based interface assets. The main challenge was keeping a large static catalog, nested navigation, carousels, and accordions consistent across screen sizes. We resolved it with shared styling and scripts, data-driven responsive sliders, accessible controls, and a clearly linked category hierarchy.",
+    "description": "This is a hand-coded storefront concept for tasbeehs, smart zikr rings, prayer mats, and Islamic accessories. It is built with HTML, CSS, JavaScript, Swiper 11, and SVG icons, with linked categories, educational content, and newsletter signup. The hard part was keeping a large static catalogue, nested menus, sliders, and accordions consistent on every screen size. Shared styles and scripts, responsive sliders, and a clear category structure hold it together.",
     "category": "Frontend",
     "filters": [
       "Frontend"
@@ -105,7 +105,7 @@
     "imageWidth": 1280,
     "imageHeight": 800,
     "alt": "True Vegan Seafood homepage showing the plant-based seafood storefront",
-    "description": "True Vegan Seafood is a multi-page plant-based seafood storefront concept featuring product cards, testimonials, Vimeo videos, recipes, FAQs, newsletter forms, and contact support. It uses semantic HTML, responsive CSS, vanilla JavaScript, Swiper 12, and Vimeo embeds. The main challenge was presenting commerce-style content and media clearly across desktop and mobile without a framework. We resolved it with a responsive product carousel, accessible drawer navigation, reusable card sections, iframe loading states, and streamlined page-to-page navigation.",
+    "description": "True Vegan Seafood is a storefront concept for plant-based seafood, with product cards, testimonials, videos, recipes, FAQs, and contact support. It is built with HTML, CSS, JavaScript, Swiper 12, and Vimeo embeds. The hard part was showing products and video clearly on desktop and mobile without a framework. It uses a responsive product slider, an accessible drawer menu, reusable card sections, and loading states for the videos.",
     "category": "Frontend",
     "filters": [
       "Frontend"
@@ -133,7 +133,7 @@
     "imageWidth": 1280,
     "imageHeight": 800,
     "alt": "TasbeehWala Shopify storefront showing zikr rings and Islamic prayer essentials",
-    "description": "TasbeehWala is a Pakistan-focused Shopify store for smart zikr rings, traditional prayer beads, prayer mats, and Islamic accessories. It uses Shopify, Liquid, the Dawn theme, JavaScript, CSS, and integrations for reviews, SEO, WhatsApp support, and merchandising. The main challenge was organizing a varied catalogue with options, stock states, trust signals, and a smooth mobile buying journey. We resolved it with structured collections, reusable Liquid sections, predictive search, clear product cards, optimized media, and streamlined cart and checkout flows.",
+    "description": "TasbeehWala is a live Shopify store in Pakistan selling smart zikr rings, prayer beads, prayer mats, and Islamic accessories. It runs on the Dawn theme with Liquid, CSS, and JavaScript, plus reviews, SEO, and WhatsApp support. The hard part was organizing a varied catalogue with options and stock states while keeping mobile shopping smooth. Structured collections, reusable Liquid sections, predictive search, and clear product cards lead shoppers to a simple cart and checkout.",
     "category": "Shopify",
     "filters": [
       "Shopify",
@@ -161,7 +161,7 @@
     "imageWidth": 1280,
     "imageHeight": 800,
     "alt": "Interiors by B&P homepage showing premium interior services and wall panel products",
-    "description": "Interiors by B&P is a bilingual interior and exterior design marketplace showcasing wall panels, finishes, installation services, galleries, consultations, and client testimonials. It uses WordPress, Elementor Pro, WooCommerce, GTranslate, Square integration, and responsive JavaScript components. The main challenge was combining a polished service portfolio with a deep product catalogue while keeping navigation clear across languages and devices. We resolved it through modular page templates, organized product categories, translation support, responsive galleries, accessibility tooling, and focused consultation and contact journeys.",
+    "description": "Interiors by B&P is a bilingual website for interior and exterior design, covering wall panels, finishes, installation, galleries, and consultations. It is built on WordPress with Elementor Pro, WooCommerce, GTranslate, and Square. The hard part was combining a service portfolio with a deep product catalogue without making either hard to find. Modular page templates, organized categories, translation support, and clear consultation and contact paths solve that.",
     "category": "WordPress",
     "filters": [
       "WordPress",
@@ -190,7 +190,7 @@
     "imageWidth": 1280,
     "imageHeight": 800,
     "alt": "Bakersfield Tree Removal Solutions homepage showing local tree services and estimate actions",
-    "description": "Bakersfield Tree Removal Solutions is a local-service website for tree removal, trimming, stump grinding, and emergency work across Bakersfield and Kern County. It uses WordPress, GeneratePress, Gutenberg, Essential Blocks, WPForms, Rank Math, and performance caching. The main challenge was presenting safety-critical services clearly while supporting local search visibility and fast lead generation on mobile. We resolved it with a lightweight page structure, service and area sections, structured SEO metadata, repeated call and estimate actions, and a simple enquiry form.",
+    "description": "This is a local service website for tree removal, trimming, stump grinding, and emergency work across Bakersfield and Kern County. It is built on WordPress with GeneratePress, Gutenberg, Essential Blocks, WPForms, and Rank Math. The hard part was explaining urgent services clearly while supporting local search and quick enquiries on phones. It has lightweight pages, service and area sections, structured data, caching, and repeated call and estimate buttons.",
     "category": "WordPress",
     "filters": [
       "WordPress",
@@ -219,7 +219,7 @@
     "imageWidth": 1280,
     "imageHeight": 800,
     "alt": "Endless Blue Villa homepage showing a luxury waterfront villa in Turks and Caicos",
-    "description": "Endless Blue Villa is a luxury Turks and Caicos rental showcase for an eight-bedroom waterfront retreat accommodating up to fifteen guests. It uses WordPress, Elementor Pro, the Hello Elementor theme, Royal Elementor Addons, and responsive JavaScript galleries. The main challenge was presenting an image-heavy property experience without losing clarity, speed, or enquiry momentum across screen sizes. We resolved it with modular visual sections, responsive gallery and layout controls, concise amenity highlights, prominent booking calls to action, and a streamlined contact form.",
+    "description": "Endless Blue Villa is the website for a luxury eight-bedroom waterfront rental in Turks and Caicos that sleeps up to fifteen guests. It is built on WordPress with Elementor Pro, Hello Elementor, and Royal Elementor Addons. The hard part was showing a lot of photography without losing speed or clarity on small screens. Responsive galleries, short amenity highlights, clear booking buttons, and a simple contact form keep visitors moving.",
     "category": "WordPress",
     "filters": [
       "WordPress",
@@ -247,7 +247,7 @@
     "imageWidth": 1280,
     "imageHeight": 800,
     "alt": "Jalbani Writes homepage showing featured articles across business, technology, and lifestyle",
-    "description": "Jalbani Writes is a multi-category editorial platform publishing articles on technology, education, business, lifestyle, health, climate change, and democracy. It uses WordPress, Elementor, Essential Addons, Rank Math, LiteSpeed Cache, hCaptcha, and social-sharing integrations. The main challenge was keeping a growing content library searchable, easy to browse, secure, and performant. We resolved it with category-driven archives, featured and latest article feeds, site search, popular-post discovery, structured SEO metadata, cached assets, protected forms, and a newsletter-focused reader journey.",
+    "description": "Jalbani Writes is an online publication covering technology, education, business, lifestyle, health, climate change, and democracy. It is built on WordPress with Elementor, Essential Addons, Rank Math, LiteSpeed Cache, and hCaptcha. The hard part was keeping a growing library easy to search and quick to load. Category archives, featured and latest feeds, site search, popular posts, caching, and protected forms take care of that.",
     "category": "WordPress",
     "filters": [
       "WordPress",
@@ -275,7 +275,7 @@
     "imageWidth": 1280,
     "imageHeight": 800,
     "alt": "The Cricket Pitch Subscriptions page showing Goliath101 membership plans",
-    "description": "The Cricket Pitch Subscriptions is a membership and payment landing experience for Goliath101, a cricket-prediction app offering Basic and VIP monthly or yearly plans. It uses WordPress.com, Elementor Pro, WooCommerce, Paid Memberships Pro, Jetpack, and responsive JavaScript components. The main challenge was explaining complex benefits and pricing while connecting recurring membership choices to a clear purchase path. We resolved it with tiered pricing cards, a side-by-side comparison, step-by-step onboarding, benefit-led calls to action, and integrated subscription and commerce workflows.",
+    "description": "This is the membership and payment site for Goliath101, a cricket prediction app with Basic and VIP plans billed monthly or yearly. It is built on WordPress.com with Elementor Pro, WooCommerce, Paid Memberships Pro, and Jetpack. The hard part was explaining benefits and pricing while connecting each plan to a clear way to pay. Pricing cards, a side-by-side comparison, and step-by-step onboarding lead into the subscription checkout.",
     "category": "WordPress",
     "filters": [
       "WordPress",

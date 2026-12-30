@@ -128,6 +128,7 @@ const renderResumeSnapshot = ({ resumeData }) => `
       </header>
 
       ${renderTimeline(resumeData.experience)}
+      ${renderTimeline(resumeData.certifications)}
       ${renderTimeline(resumeData.education)}
 
       <section>
@@ -169,8 +170,8 @@ const renderPortfolioSnapshot = ({ projectsData }) => `
       ${renderInternalLinks()}
       <header>
         <p>Portfolio</p>
-        <h1>Featured Front-End Development Projects</h1>
-        <p>Explore selected responsive websites, frontend interfaces, and CMS projects by Taha Khan across React, WordPress, WooCommerce, Shopify, accessibility, performance, and technical SEO.</p>
+        <h1>Featured Web Development Projects</h1>
+        <p>A full-stack React and Node.js task manager, a live Shopify store, WordPress and WooCommerce websites, and hand-coded storefronts by Taha Khan.</p>
       </header>
 
       <section>

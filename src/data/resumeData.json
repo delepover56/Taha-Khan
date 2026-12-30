@@ -2,79 +2,119 @@
   "intro": {
     "eyebrow": "Resume",
     "title": "Front-end developer resume",
-    "summary": "An overview of my front-end development experience, education, and the technologies I use to build responsive, accessible, and performance-focused web applications.",
+    "summary": "My work across Shopify, WordPress, and React, my software engineering diploma, and the certifications and tools behind it.",
     "tags": [
       "Front-End",
       "React",
-      "CMS",
+      "Shopify",
+      "WordPress",
       "Technical SEO"
     ]
   },
   "experience": {
     "eyebrow": "Experience",
     "title": "Professional journey",
-    "summary": "Building modern websites, e-commerce solutions, and responsive user interfaces across React, WordPress, WooCommerce, and Shopify.",
+    "summary": "From WordPress production work to Shopify e-commerce.",
     "items": [
+      {
+        "id": "grq-holdings",
+        "period": "Aug 2026 - Present",
+        "title": "E-Commerce Web Developer",
+        "place": "GRQ Holdings",
+        "note": "Build, redesign, and improve the company's Shopify stores. The work covers custom Liquid sections and templates, product, collection, and cart pages, mobile-first design, page speed, and technical SEO."
+      },
       {
         "id": "zma-solutions",
         "period": "Jun 2026 - Jul 2026",
-        "title": "WordPress Developer",
+        "title": "Junior WordPress Developer",
         "place": "ZMA Solutions, Karachi, Pakistan",
-        "note": "Performed WordPress development, maintenance, customization, and troubleshooting for client sites, and contributed to project implementation and delivery across the development lifecycle."
+        "note": "Worked on WordPress development, maintenance, customization, and troubleshooting, supporting senior developers on project delivery."
       },
       {
         "id": "rawd-tech-solutions",
         "period": "Feb 2024 - Mar 2026",
         "title": "Senior WordPress Developer",
         "place": "RAWD Tech Solutions, Karachi, Pakistan",
-        "note": "Led WordPress site builds, customization, and troubleshooting within the Production Department, working independently and within cross-functional teams to deliver consistent, reliable solutions."
+        "note": "Led WordPress site builds, customization, and troubleshooting in the Production Department, working both independently and as part of a team."
       }
     ]
   },
   "certifications": {
     "eyebrow": "Certifications",
-    "title": "Professional certifications",
-    "summary": "Verified certifications and credentials demonstrating practical front-end development skills.",
+    "title": "Certificates",
+    "summary": "My Aptech diploma, three freeCodeCamp developer certifications, and my experience letter from RAWD.",
     "items": [
+      {
+        "id": "aptech-hdse",
+        "period": "Issued Mar 2, 2026",
+        "title": "Higher Diploma in Software Engineering",
+        "place": "Aptech Learning Pakistan",
+        "note": "Completed on February 16, 2026 with an A grade, including the DAE-CIT bridge courses. Five semesters covering front-end development, PHP and Laravel, C# and ASP.NET Core, databases, cloud, DevOps, and mobile apps, with a project for the web, PHP, .NET, and mobile stages. This is the provisional certificate.",
+        "link": "/certificates/Aptech-HDSE-Certificate.jpg",
+        "linkLabel": "View Certificate",
+        "skills": [
+          "JavaScript",
+          "PHP",
+          "Laravel",
+          "MySQL",
+          "Angular",
+          "TypeScript",
+          "C#",
+          "ASP.NET Core",
+          "Flutter"
+        ]
+      },
       {
         "id": "freecodecamp-front-end-development-libraries-v9",
         "period": "Issued Aug 10, 2026",
-        "title": "Frontend Development",
+        "title": "Front-End Development Libraries",
         "place": "freeCodeCamp",
-        "note": "Earned freeCodeCamp’s Front-End Development Libraries Developer Certification after completing approximately 300 hours of coursework and successfully passing the certification exam. Demonstrates practical experience with React and modern front-end development, including reusable components, props, state management, event handling, conditional rendering, forms, data-driven interfaces, and building interactive web applications.",
+        "note": "Around 300 hours of coursework and a final exam on React and modern front-end development: reusable components, props, state, events, conditional rendering, forms, and data-driven interfaces.",
         "credentialId": "taha_khan53-felv9",
         "link": "https://freecodecamp.org/certification/taha_khan53/front-end-development-libraries-v9",
         "linkLabel": "Show credential",
-        "skills": ["React.js", "JavaScript", "TypeScript", "Tailwind CSS"]
+        "skills": [
+          "React.js",
+          "JavaScript",
+          "TypeScript",
+          "Tailwind CSS"
+        ]
       },
       {
         "id": "freecodecamp-javascript-v9",
         "period": "Issued Aug 8, 2026",
         "title": "JavaScript Developer",
         "place": "freeCodeCamp",
-        "note": "Earned freeCodeCamp’s JavaScript Developer Certification after completing approximately 300 hours of coursework and successfully passing the certification exam. Demonstrates practical knowledge of JavaScript fundamentals, ES6+ syntax, functions, arrays, objects, DOM manipulation, event handling, asynchronous programming, debugging, and building interactive web applications.",
+        "note": "Around 300 hours of coursework and a final exam on JavaScript: ES6+ syntax, functions, arrays, objects, the DOM, events, asynchronous code, and debugging.",
         "credentialId": "taha_khan53-jsv9",
         "link": "https://freecodecamp.org/certification/taha_khan53/javascript-v9",
         "linkLabel": "Show credential",
-        "skills": ["JavaScript", "HTML5", "CSS3"]
+        "skills": [
+          "JavaScript",
+          "HTML5",
+          "CSS3"
+        ]
       },
       {
         "id": "freecodecamp-responsive-web-design-v9",
         "period": "Issued Aug 7, 2026",
         "title": "Responsive Web Design",
         "place": "freeCodeCamp",
-        "note": "Earned freeCodeCamp’s Responsive Web Design Developer Certification after completing approximately 300 hours of coursework and successfully passing the certification exam. Demonstrates practical knowledge of HTML, CSS, responsive web design, accessibility, Flexbox, CSS Grid, and building responsive interfaces across different screen sizes and devices.",
+        "note": "Around 300 hours of coursework and a final exam on HTML and CSS: responsive layouts, Flexbox, CSS Grid, and accessibility across screen sizes and devices.",
         "credentialId": "taha_khan53-rwdv9",
         "link": "https://freecodecamp.org/certification/taha_khan53/responsive-web-design-v9",
         "linkLabel": "Show credential",
-        "skills": ["HTML5", "CSS3"]
+        "skills": [
+          "HTML5",
+          "CSS3"
+        ]
       },
       {
         "id": "rawd-experience-certificate",
-        "period": "Issued Mar 2026",
-        "title": "Experience Certificate — Senior WordPress Developer",
+        "period": "Issued Jul 6, 2026",
+        "title": "Experience Certificate, Senior WordPress Developer",
         "place": "RAWD Tech Solutions",
-        "note": "Certifies employment as Senior WordPress Developer in the Production Department from Feb 2024 to Mar 2026.",
+        "note": "Confirms my employment as Senior WordPress Developer in the Production Department from February 10, 2024 to March 15, 2026.",
         "link": "/certificates/RAWD-Experience-Certificate.pdf",
         "linkLabel": "View Certificate"
       }
@@ -83,68 +123,83 @@
   "education": {
     "eyebrow": "Education",
     "title": "Academic background",
-    "summary": "Formal education that established the foundation for my web development career.",
+    "summary": "Three years of software engineering, from HTML to cloud and mobile apps.",
     "items": [
       {
-        "id": "web-development-diploma",
-        "period": "2023 - 2026",
-        "title": "Diploma in Web Development",
-        "place": "Aptech Metro, Star Gate",
-        "note": "Specialized training in site architecture, responsive web design, and front-end development methodologies."
+        "id": "aptech-hdse",
+        "period": "Jun 2022 - Feb 2026",
+        "title": "Higher Diploma in Software Engineering (HDSE)",
+        "place": "Aptech Learning Pakistan, Metro Star Gate, Karachi",
+        "note": "Graduated with an A grade. Covered responsive web design, JavaScript, SEO, PHP and Laravel, SQL databases, Angular with TypeScript, ASP.NET Core, Java, Azure, Agile and DevOps, Flutter, and Oracle ERP."
       }
     ]
   },
   "skills": {
     "eyebrow": "Skills & Tools",
     "title": "Technical expertise",
-    "summary": "Technologies, platforms, and development practices I use to build modern frontend experiences.",
+    "summary": "What I use at work, in my own projects, and what I studied.",
     "groups": [
       {
-        "title": "Frontend Development",
-        "description": "Core technologies for building responsive and interactive user interfaces.",
+        "title": "Front-end",
+        "description": "Interfaces for stores, websites, and apps.",
         "items": [
           "HTML5",
           "CSS3",
           "JavaScript (ES6+)",
-          "React"
-        ]
-      },
-      {
-        "title": "Styling & UI",
-        "description": "Creating responsive, accessible, and consistent experiences across modern devices.",
-        "items": [
+          "React",
           "Tailwind CSS",
+          "Bootstrap",
           "Responsive Design",
-          "Accessibility",
-          "Cross-Browser Compatibility"
+          "Accessibility"
         ]
       },
       {
-        "title": "CMS & E-commerce",
-        "description": "Professional experience delivering business websites and online stores.",
+        "title": "Shopify & e-commerce",
+        "description": "Stores, themes, and shopping flows.",
+        "items": [
+          "Shopify",
+          "Liquid",
+          "Dawn",
+          "WooCommerce",
+          "Paid Memberships Pro"
+        ]
+      },
+      {
+        "title": "WordPress",
+        "description": "Business websites, blogs, and membership sites.",
         "items": [
           "WordPress",
-          "WooCommerce",
-          "Shopify",
           "Elementor",
           "Divi",
-          "Liquid"
+          "Gutenberg",
+          "GeneratePress"
+        ]
+      },
+      {
+        "title": "Back-end",
+        "description": "Used to build Nexora, plus working knowledge of PHP and MySQL.",
+        "items": [
+          "Node.js",
+          "Express.js",
+          "MongoDB",
+          "PHP",
+          "MySQL"
         ]
       },
       {
         "title": "Performance & SEO",
-        "description": "Optimizing websites for speed, search visibility, and user experience.",
+        "description": "Faster pages that are easier to find.",
         "items": [
           "Technical SEO",
           "Core Web Vitals",
+          "Structured Data",
           "Yoast SEO",
-          "Rank Math",
-          "Performance Optimization"
+          "Rank Math"
         ]
       },
       {
-        "title": "Development Workflow",
-        "description": "Tools and libraries that support my daily frontend development process.",
+        "title": "Tools",
+        "description": "What I work with day to day.",
         "items": [
           "Git",
           "GitHub",
@@ -154,32 +209,49 @@
           "React Hook Form",
           "Swiper"
         ]
+      },
+      {
+        "title": "Studied at Aptech",
+        "description": "Diploma coursework and projects.",
+        "items": [
+          "TypeScript",
+          "Angular",
+          "jQuery",
+          "Laravel",
+          "C#",
+          "ASP.NET Core MVC",
+          "SQL Server",
+          "Java",
+          "Flutter",
+          "Dart",
+          "Azure"
+        ]
       }
     ]
   },
   "learning": {
     "eyebrow": "Currently Learning",
-    "title": "Continuous growth",
-    "summary": "Expanding my frontend expertise through modern React architecture, scalable tooling, and production-ready development practices.",
+    "title": "Currently learning",
+    "summary": "After my diploma and three freeCodeCamp certifications, this is what I am working on next.",
     "items": [
       {
         "title": "Advanced React",
-        "text": "Strengthening component architecture, reusable patterns, custom hooks, and scalable application structure."
+        "text": "Component architecture, state management, custom hooks, and patterns that hold up as an app grows."
       },
       {
         "title": "Next.js & TypeScript",
-        "text": "Learning modern React frameworks and type-safe development for larger production applications."
+        "text": "Moving from TypeScript coursework to using it with Next.js in larger production apps."
       },
       {
-        "title": "Performance Engineering",
-        "text": "Deepening my understanding of rendering performance, accessibility, optimization techniques, and Core Web Vitals."
+        "title": "Performance engineering",
+        "text": "Rendering performance, Core Web Vitals, and keeping rich interfaces accessible."
       }
     ]
   },
   "download": {
     "eyebrow": "Resume PDF",
     "title": "Download my resume",
-    "text": "Download a PDF version of my resume for a detailed overview of my experience, education, and frontend development skills.",
+    "text": "The same experience, education, and skills in a PDF you can save or share.",
     "href": "/Taha-Resume.pdf",
     "label": "Download Resume"
   }

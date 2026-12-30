@@ -10,22 +10,21 @@
         "highlight": true
       }
     ],
-    "summary": "Whether you're planning a new website, improving an existing one, or looking for a frontend developer to join your team, feel free to reach out through the contact form, email, or WhatsApp. I'd be happy to discuss your project and how I can help.",
-    "availability": "Available for frontend opportunities, freelance projects, and collaborations."
+    "summary": "Planning a new store or website, improving one you already have, or hiring a developer? Send me a message through the form, email, or WhatsApp and tell me what you need.",
+    "availability": "Available for Shopify, WordPress, and React projects, front-end roles, and collaborations."
   },
-
   "quickContactCards": [
     {
       "eyebrow": "Email",
       "title": "Let's start a conversation",
-      "text": "The best way to discuss projects, opportunities, and frontend development work.",
+      "text": "Best for project details, job opportunities, and anything with attachments.",
       "href": "mailto:Taha82426980@gmail.com",
       "linkLabel": "Send an Email"
     },
     {
       "eyebrow": "WhatsApp",
       "title": "Quick chat",
-      "text": "Ideal for quick questions, project discussions, and faster communication.",
+      "text": "Best for quick questions and faster replies.",
       "href": "https://wa.me/923192924947?text=Hi%20Taha,%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.",
       "linkLabel": "Chat on WhatsApp",
       "external": true
@@ -33,7 +32,7 @@
     {
       "eyebrow": "LinkedIn",
       "title": "Connect professionally",
-      "text": "Let's connect to discuss opportunities, collaborations, and professional networking.",
+      "text": "See my work history and stay in touch.",
       "href": "https://www.linkedin.com/in/taha-khan03/",
       "linkLabel": "View LinkedIn",
       "external": true
@@ -41,29 +40,26 @@
     {
       "eyebrow": "Location",
       "title": "Based in Karachi, Pakistan",
-      "text": "Available for remote work and collaborations with teams and clients worldwide."
+      "text": "I work remotely with teams and clients anywhere."
     }
   ],
-
   "formIntro": {
     "eyebrow": "Contact Form",
     "title": "Tell me about your project",
-    "summary": "Share your project goals, timeline, and requirements, and I'll get back to you with the next steps."
+    "summary": "Share your goals, timeline, and what you need built, and I'll reply with the next steps."
   },
-
   "detailCards": [
     {
       "eyebrow": "Response",
       "title": "Usually within 24 hours",
-      "text": "I aim to reply promptly with clear communication and practical next steps. WhatsApp is often the fastest way to reach me."
+      "text": "I reply with clear answers and practical next steps. WhatsApp is often the fastest way to reach me."
     },
     {
       "eyebrow": "Availability",
       "title": "Open to new opportunities",
-      "text": "Currently available for frontend roles, freelance projects, and long-term collaborations."
+      "text": "Front-end roles, freelance stores and websites, and long-term collaborations."
     }
   ],
-
   "ctaStrip": {
     "eyebrow": "Prefer direct contact?",
     "text": "If you'd rather skip the contact form, feel free to reach out by email or WhatsApp.",
