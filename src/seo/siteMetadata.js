@@ -59,7 +59,7 @@ export const PAGE_METADATA = {
     path: "/resume",
     title: "Resume | Taha Khan, Front-End Developer",
     description:
-      "Taha Khan's resume: Shopify and WordPress work at GRQ Holdings and RAWD Tech Solutions, a software engineering diploma, and freeCodeCamp certifications.",
+      "Taha Khan's resume: Shopify and WordPress work at Nexa Commerce and RAWD Tech Solutions, a software engineering diploma, and freeCodeCamp certifications.",
     breadcrumbName: "Resume",
     schemaType: "WebPage",
     intent: "Resume, skills, education, and professional experience",
@@ -153,7 +153,8 @@ const personEntity = {
   sameAs: SITE.socialLinks,
   worksFor: {
     "@type": "Organization",
-    name: "GRQ Holdings",
+    name: "Nexa Commerce",
+    alternateName: "GRQ Holdings",
   },
   alumniOf: {
     "@type": "EducationalOrganization",
