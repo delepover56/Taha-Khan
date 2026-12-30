@@ -76,7 +76,8 @@ const WEBSITE_ENTITY = {
   ...WEBSITE,
   url: `${SITE.origin}/`,
   name: SITE.name,
-  alternateName: SITE.shortName,
+  // Backup names in order of preference; Google asks for the bare domain last.
+  alternateName: [SITE.shortName, SITE.personName, new URL(SITE.origin).hostname],
   inLanguage: SITE.language,
   description: PAGE_METADATA["/"].description,
   publisher: PERSON,
