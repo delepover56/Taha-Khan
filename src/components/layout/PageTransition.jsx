@@ -5,6 +5,13 @@ import * as m from "motion/react-m";
 
 const EASE = [0.2, 0.7, 0.2, 1];
 const scrollPositions = new Map();
+const PAGE_GAP = 16;
+
+// Below the desktop layout the profile card sits above the page, so a new page starts past it.
+const getPageTop = (outlet) =>
+  !outlet || window.matchMedia("(min-width: 64rem)").matches
+    ? 0
+    : Math.max(0, outlet.getBoundingClientRect().top + window.scrollY - PAGE_GAP);
 
 // 80ms out, 140ms in. The scroll position changes in between, while nothing is visible.
 const PageTransition = () => {
@@ -23,7 +30,8 @@ const PageTransition = () => {
   }, [key]);
 
   const placeScroll = () => {
-    const top = navigationType === "POP" ? (scrollPositions.get(key) ?? 0) : 0;
+    const top =
+      navigationType === "POP" ? (scrollPositions.get(key) ?? 0) : getPageTop(outletRef.current);
     window.scrollTo({ top, behavior: "instant" });
     if (navigationType !== "POP") outletRef.current?.focus({ preventScroll: true });
   };
@@ -37,7 +45,13 @@ const PageTransition = () => {
   }, [isCalm, key, navigationType, pathname]);
 
   return (
-    <div ref={outletRef} id="route-outlet" tabIndex={-1} className="min-w-0 flex-1 outline-none">
+    // The minimum height leaves room to scroll here while the next page is still arriving.
+    <div
+      ref={outletRef}
+      id="route-outlet"
+      tabIndex={-1}
+      className="min-w-0 flex-1 outline-none max-lg:min-h-svh"
+    >
       <AnimatePresence mode="wait" initial={false} onExitComplete={placeScroll}>
         <m.div
           key={pathname}
