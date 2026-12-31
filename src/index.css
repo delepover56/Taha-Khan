@@ -146,9 +146,19 @@
     outline-offset: 3px;
   }
 
+  /* No save menu when holding a finger on the page. Email and phone links keep theirs. */
+  html {
+    -webkit-touch-callout: none;
+  }
+
+  a:is([href^="mailto:"], [href^="tel:"]) {
+    -webkit-touch-callout: default;
+  }
+
+  /* Clicks go to the link or card behind the image, so browsers offer no image menu. */
   img {
     -webkit-user-drag: none;
-    -webkit-touch-callout: none;
+    pointer-events: none;
   }
 }
 

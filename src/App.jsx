@@ -1,7 +1,6 @@
 import { LazyMotion } from "motion/react";
 import AppPreloader from "@/components/AppPreloader";
 import Background from "@/components/background";
-import ContentProtection from "@/components/ContentProtection";
 import CustomCursor from "@/components/CustomCursor";
 import RouteSEO from "@/components/RouteSEO";
 import Footer from "@/components/layout/Footer";
@@ -23,7 +22,6 @@ const loadMotion = () =>
 const App = () => (
   <LazyMotion features={loadMotion}>
     <RouteSEO />
-    <ContentProtection />
     <CustomCursor />
     <a href="#route-outlet" className="skip-link">
       Skip to main content

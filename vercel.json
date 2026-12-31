@@ -31,6 +31,14 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex"
+        },
+        {
+          "key": "Vary",
+          "value": "Sec-Fetch-Dest"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
         }
       ]
     },
@@ -40,6 +48,10 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex"
+        },
+        {
+          "key": "Vary",
+          "value": "Sec-Fetch-Dest"
         }
       ]
     },
@@ -58,6 +70,10 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=604800, stale-while-revalidate=86400"
+        },
+        {
+          "key": "Vary",
+          "value": "Sec-Fetch-Dest"
         }
       ]
     },
@@ -136,6 +152,30 @@
       "source": "/projects/",
       "destination": "/portfolio",
       "permanent": true
+    },
+    {
+      "source": "/certificates/:file*",
+      "has": [
+        {
+          "type": "header",
+          "key": "sec-fetch-dest",
+          "value": "(document|iframe|frame|embed|object)"
+        }
+      ],
+      "destination": "/resume",
+      "permanent": false
+    },
+    {
+      "source": "/:folder(Images|Videos|Fonts|data)/:file*",
+      "has": [
+        {
+          "type": "header",
+          "key": "sec-fetch-dest",
+          "value": "(document|iframe|frame|embed|object)"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
     }
   ]
 }
