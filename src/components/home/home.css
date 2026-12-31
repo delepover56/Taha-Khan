@@ -319,38 +319,9 @@ html:not([data-booted]) .hero * {
    Slides make no stacking context, so every screen stays above every light. */
 .stage[data-mode="stage"] {
   --pin-top: 6rem;
-  --buffer: 150lvh;
-  --step: 40svh;
-  --travel: calc(var(--buffer) * 2 + var(--step) * (var(--count) - 1));
   position: relative;
-  height: calc(var(--travel) + 100lvh);
-}
-
-/* Checkpoints, one per project. Nothing moves in the buffer before the first and after the last,
-   so a hard swipe into the stage always lands on the first or last project. */
-[data-mode="stage"] .stage__stop {
-  position: absolute;
-  top: calc(var(--buffer) + var(--step) * var(--i));
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
-  scroll-margin-top: var(--pin-top);
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-}
-
-[data-mode="stage"] .stage__stop--first {
-  top: 0;
-}
-
-[data-mode="stage"] .stage__stop--last {
-  top: var(--travel);
-}
-
-@media (pointer: coarse) {
-  html:has([data-mode="stage"]) {
-    scroll-snap-type: y proximity;
-  }
+  /* Scrolling in here moves nothing. It is the room a hard swipe needs to run out. */
+  height: calc(300lvh + 100svh);
 }
 
 [data-mode="stage"] .stage__pin {
@@ -401,7 +372,13 @@ html:not([data-booted]) .hero * {
   content: none;
 }
 
+/* Kept as finished layers, so a phone moves and fades them without redrawing. */
+[data-mode="stage"] .stage__screen {
+  will-change: transform;
+}
+
 [data-mode="stage"] .stage__glow {
+  will-change: opacity;
   display: block;
   position: absolute;
   inset: 0;
@@ -486,6 +463,7 @@ html:not([data-booted]) .hero * {
     height: calc(100svh - 5.5rem);
     height: calc(100dvh - 5.5rem);
     min-height: 0;
+    transition: height 260ms var(--ease-settle);
   }
 
   [data-mode="stage"] .stage__heading {

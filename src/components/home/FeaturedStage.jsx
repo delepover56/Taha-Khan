@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import projects from "@/data/projectsData.json";
+import { cx } from "@/lib/cx";
 import { getProjectLinks, getProjectSummary, projectImage } from "@/lib/projects";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 
@@ -28,13 +29,14 @@ const phoneLines = (name) => {
   return { "--lines": 2, "--line": Math.min(name.length, ...splits) };
 };
 
-const Slide = ({ project, index }) => {
+// The card light is only for the swipe row. On the stage it is hidden, and would slow swiping.
+const Slide = ({ project, index, isStage }) => {
   const github = getProjectLinks(project.github)[0];
 
   return (
     <li
       data-slide
-      className="stage__slide spot card"
+      className={cx("stage__slide", !isStage && "spot card")}
       style={{
         "--light": LIGHTS[index % LIGHTS.length],
         "--letters": project.name.length,
@@ -129,17 +131,7 @@ const FeaturedStage = () => {
       aria-labelledby="featured-heading"
       data-mode={isStage ? "stage" : "row"}
       className="stage"
-      style={{ "--count": featured.length }}
     >
-      {isStage ? (
-        <div aria-hidden="true">
-          <span data-edge className="stage__stop stage__stop--first" />
-          {featured.map((project, index) => (
-            <span key={project.name} data-stop className="stage__stop" style={{ "--i": index }} />
-          ))}
-          <span data-edge className="stage__stop stage__stop--last" />
-        </div>
-      ) : null}
       <div data-pin className="stage__pin">
         <div className="stage__heading">
           <h2 id="featured-heading" className="title-lg">
@@ -151,7 +143,7 @@ const FeaturedStage = () => {
         </div>
         <ul className="stage__track">
           {featured.map((project, index) => (
-            <Slide key={project.name} project={project} index={index} />
+            <Slide key={project.name} project={project} index={index} isStage={isStage} />
           ))}
         </ul>
         <div className="stage__nav">
