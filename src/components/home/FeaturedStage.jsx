@@ -131,6 +131,15 @@ const FeaturedStage = () => {
       className="stage"
       style={{ "--count": featured.length }}
     >
+      {isStage ? (
+        <div aria-hidden="true">
+          <span data-edge className="stage__stop stage__stop--first" />
+          {featured.map((project, index) => (
+            <span key={project.name} data-stop className="stage__stop" style={{ "--i": index }} />
+          ))}
+          <span data-edge className="stage__stop stage__stop--last" />
+        </div>
+      ) : null}
       <div data-pin className="stage__pin">
         <div className="stage__heading">
           <h2 id="featured-heading" className="title-lg">

@@ -212,7 +212,6 @@ html:not([data-booted]) .hero * {
   flex: none;
 }
 
-.strip:hover .strip__track,
 .strip:not([data-seen]) .strip__track {
   animation-play-state: paused;
 }
@@ -319,12 +318,44 @@ html:not([data-booted]) .hero * {
 /* One project holds the stage at a time.
    Slides make no stacking context, so every screen stays above every light. */
 .stage[data-mode="stage"] {
-  height: calc(var(--count) * 82svh);
+  --pin-top: 6rem;
+  --buffer: 150lvh;
+  --step: 40svh;
+  --travel: calc(var(--buffer) * 2 + var(--step) * (var(--count) - 1));
+  position: relative;
+  height: calc(var(--travel) + 100lvh);
+}
+
+/* Checkpoints, one per project. Nothing moves in the buffer before the first and after the last,
+   so a hard swipe into the stage always lands on the first or last project. */
+[data-mode="stage"] .stage__stop {
+  position: absolute;
+  top: calc(var(--buffer) + var(--step) * var(--i));
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  scroll-margin-top: var(--pin-top);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+[data-mode="stage"] .stage__stop--first {
+  top: 0;
+}
+
+[data-mode="stage"] .stage__stop--last {
+  top: var(--travel);
+}
+
+@media (pointer: coarse) {
+  html:has([data-mode="stage"]) {
+    scroll-snap-type: y proximity;
+  }
 }
 
 [data-mode="stage"] .stage__pin {
   position: sticky;
-  top: 6rem;
+  top: var(--pin-top);
   height: calc(100svh - 7.25rem);
   min-height: 34rem;
   overflow: hidden;
@@ -448,11 +479,10 @@ html:not([data-booted]) .hero * {
    when the address bar hides. Name, screen and text stack, with the spare room shared out. */
 @media (max-width: 1023px) {
   .stage[data-mode="stage"] {
-    height: calc(var(--count) * 78svh);
+    --pin-top: 0.75rem;
   }
 
   [data-mode="stage"] .stage__pin {
-    top: 0.75rem;
     height: calc(100svh - 5.5rem);
     height: calc(100dvh - 5.5rem);
     min-height: 0;

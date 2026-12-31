@@ -1,5 +1,6 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { startStageSteps } from "@/components/home/stageSteps";
 
 gsap.registerPlugin(ScrollTrigger);
 // A phone's address bar resizes the window mid-scroll. The scroll length is in svh, so it holds.
@@ -12,6 +13,9 @@ export const buildStageScene = (stage) => {
   const pin = stage.querySelector("[data-pin]");
   const slides = gsap.utils.toArray("[data-slide]", stage);
   const buttons = gsap.utils.toArray("[data-go]", stage);
+  const stops = gsap.utils.toArray("[data-stop]", stage);
+  const edges = gsap.utils.toArray("[data-edge]", stage);
+  const pinTop = () => parseFloat(getComputedStyle(pin).top);
   const last = slides.length - 1;
   let timeline;
   let isActive = true;
@@ -38,8 +42,8 @@ export const buildStageScene = (stage) => {
       defaults: { ease: "power2.inOut", duration: 0.6 },
       scrollTrigger: {
         trigger: stage,
-        start: () => `top ${parseFloat(getComputedStyle(pin).top)}px`,
-        end: "bottom bottom",
+        start: () => `top ${pinTop() - stops[0].offsetTop}px`,
+        end: () => `+=${stops[last].offsetTop - stops[0].offsetTop}`,
         scrub: 0.5,
         invalidateOnRefresh: true,
         onUpdate: mark,
@@ -78,17 +82,23 @@ export const buildStageScene = (stage) => {
     timeline.to({}, { duration: 0.001 }, last - 0.001);
   }, stage);
 
-  const goTo = (event) => {
-    const { start, end } = timeline.scrollTrigger;
-    const index = buttons.indexOf(event.currentTarget);
-    window.scrollTo({ top: start + ((end - start) * index) / last, behavior: "smooth" });
-  };
+  const steps = startStageSteps(() => {
+    const top = stage.getBoundingClientRect().top + window.scrollY - pinTop();
+    return {
+      stops: stops.map((stop) => top + stop.offsetTop),
+      first: top,
+      last: top + edges[1].offsetTop,
+    };
+  });
+
+  const goTo = (event) => steps.goTo(buttons.indexOf(event.currentTarget));
 
   buttons.forEach((button) => button.addEventListener("click", goTo));
   document.fonts?.ready.then(() => isActive && ScrollTrigger.refresh());
 
   return () => {
     isActive = false;
+    steps.stop();
     buttons.forEach((button) => button.removeEventListener("click", goTo));
     context.revert();
   };
