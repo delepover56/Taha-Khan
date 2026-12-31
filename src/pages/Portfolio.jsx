@@ -82,7 +82,7 @@ const Portfolio = () => {
           </ul>
         </MotionConfig>
       ) : (
-        <div className="panel p-5 md:p-8">
+        <div className="spot panel p-5 md:p-8">
           {projectsStatus === "error" ? (
             <p className="text-danger">
               Projects are temporarily unavailable. Please check back soon.

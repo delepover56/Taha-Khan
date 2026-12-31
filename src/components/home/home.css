@@ -8,6 +8,11 @@
   container-type: inline-size;
 }
 
+/* The pointer light sits behind the screenshots, so it never tints them. */
+.hero.spot::after {
+  z-index: -2;
+}
+
 .hero__light {
   position: absolute;
   z-index: -2;

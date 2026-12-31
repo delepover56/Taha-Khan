@@ -61,7 +61,7 @@ const About = () => {
 
       <section
         aria-labelledby="growth-heading"
-        className="panel mt-3 p-5 md:p-8 lg:mt-6"
+        className="spot panel mt-3 p-5 md:p-8 lg:mt-6"
       >
         <h2 id="growth-heading" className="title-lg">
           {growthSection.title}

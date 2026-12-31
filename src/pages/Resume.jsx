@@ -51,7 +51,7 @@ const Resume = () => {
         <ResumeSkills groups={skills.groups} />
       </ResumeSection>
 
-      <section aria-labelledby="learning-heading" className="panel p-5 md:p-8">
+      <section aria-labelledby="learning-heading" className="spot panel p-5 md:p-8">
         <h2 id="learning-heading" className="title-lg text-[1.625rem]">
           {learning.title}
         </h2>
@@ -61,8 +61,9 @@ const Resume = () => {
 
       <section
         aria-labelledby="download-heading"
-        className="download panel flex flex-col gap-5 p-5 md:flex-row md:items-center md:justify-between md:gap-10 md:p-8"
+        className="download spot panel flex flex-col gap-5 p-5 md:flex-row md:items-center md:justify-between md:gap-10 md:p-8"
       >
+        <div aria-hidden="true" className="download__light" />
         <div>
           <h2 id="download-heading" className="title-lg text-[1.625rem]">
             {download.title}

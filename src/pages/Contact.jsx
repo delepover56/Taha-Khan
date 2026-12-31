@@ -61,7 +61,7 @@ const Contact = () => {
         </ul>
       </div>
 
-      <section aria-label="Contact expectations" className="panel mt-2 p-5 md:p-8">
+      <section aria-label="Contact expectations" className="spot panel mt-2 p-5 md:p-8">
         <DividedColumns items={detailCards} />
         <div className="mt-6 flex flex-col gap-4 border-t border-line pt-6 min-[1280px]:flex-row min-[1280px]:items-center min-[1280px]:justify-between min-[1280px]:gap-8">
           <div>

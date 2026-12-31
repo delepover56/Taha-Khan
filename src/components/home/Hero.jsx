@@ -28,7 +28,7 @@ export const Segments = ({ segments }) =>
   );
 
 const Hero = () => (
-  <section aria-labelledby="about-heading" className="hero lean panel">
+  <section aria-labelledby="about-heading" className="hero lean spot panel">
     <div aria-hidden="true" className="hero__light" />
 
     <h1 id="about-heading" className="hero__title">

@@ -57,8 +57,7 @@
   overflow: hidden;
 }
 
-.download::before {
-  content: "";
+.download__light {
   position: absolute;
   z-index: -1;
   right: -8rem;
