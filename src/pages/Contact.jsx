@@ -22,8 +22,8 @@ const IconTile = ({ name }) => {
   );
 };
 
-const InfoCard = ({ title, text, href, linkLabel, external, iconKey, className }) => (
-  <SpotlightCard as="li" className={cx("flex gap-4 p-5", href && "contact-card", className)}>
+const InfoCard = ({ title, text, href, linkLabel, external, iconKey }) => (
+  <SpotlightCard as="li" className={cx("flex items-start gap-4 p-5 lg:p-6", href && "contact-card")}>
     <IconTile name={iconKey} />
     <div className="flex min-w-0 flex-1 flex-col">
       <h3 className="title-md">{title}</h3>
@@ -68,21 +68,17 @@ const Contact = () => {
 
         <ul
           aria-label="Quick contact links"
-          className="grid gap-3 md:grid-cols-3 min-[1280px]:auto-rows-fr min-[1280px]:grid-cols-1 min-[1280px]:gap-4"
+          className="grid gap-3 md:grid-cols-2 min-[1280px]:grid-cols-1 min-[1280px]:gap-4"
         >
           {quickContactCards.map((item) => (
-            <InfoCard
-              key={item.title}
-              {...item}
-              className="md:max-[1279px]:flex-col min-[1280px]:items-center"
-            />
+            <InfoCard key={item.title} {...item} />
           ))}
         </ul>
       </div>
 
-      <ul aria-label="What to expect" className="grid gap-3 md:grid-cols-3 min-[1280px]:gap-4">
+      <ul aria-label="What to expect" className="grid gap-3 md:grid-cols-2 min-[1280px]:gap-4">
         {detailCards.map((item) => (
-          <InfoCard key={item.title} {...item} className="md:flex-col" />
+          <InfoCard key={item.title} {...item} />
         ))}
       </ul>
     </section>

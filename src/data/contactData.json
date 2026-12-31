@@ -35,6 +35,12 @@
       "linkLabel": "View LinkedIn",
       "external": true,
       "iconKey": "linkedin"
+    },
+    {
+      "eyebrow": "Response",
+      "title": "Usually within 24 hours",
+      "text": "I reply with clear answers and practical next steps. WhatsApp is often the fastest way to reach me.",
+      "iconKey": "clock"
     }
   ],
   "formIntro": {
@@ -50,12 +56,6 @@
     ]
   },
   "detailCards": [
-    {
-      "eyebrow": "Response",
-      "title": "Usually within 24 hours",
-      "text": "I reply with clear answers and practical next steps. WhatsApp is often the fastest way to reach me.",
-      "iconKey": "clock"
-    },
     {
       "eyebrow": "Availability",
       "title": "Open to new opportunities",
