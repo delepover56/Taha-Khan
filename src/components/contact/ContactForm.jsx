@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import TextField from "@/components/contact/TextField";
 import {
   getEmailConfig,
@@ -8,7 +8,10 @@ import {
   trimEmailValue,
   trimValue,
 } from "@/lib/contactEmail";
+import contactData from "@/data/contactData.json";
 import { cx } from "@/lib/cx";
+
+const { purposes } = contactData.formIntro;
 
 const FORM_MIN_FILL_TIME_MS = 3000;
 const SUBMISSION_COOLDOWN_MS = 15000;
@@ -50,8 +53,11 @@ const ContactForm = () => {
     register,
     handleSubmit,
     reset,
+    setValue,
+    control,
     formState: { errors, isSubmitting },
-  } = useForm({ mode: "onTouched" });
+  } = useForm({ mode: "onTouched", defaultValues: { subject: "", message: "" } });
+  const [subject, message] = useWatch({ control, name: ["subject", "message"] });
 
   const handleFieldChange = () => {
     if (emailStatus.type) setEmailStatus({ type: "", message: "" });
@@ -209,8 +215,13 @@ const ContactForm = () => {
     },
   });
 
+  const pickPurpose = (purpose) => {
+    setValue("subject", purpose, { shouldDirty: true, shouldTouch: true, shouldValidate: true });
+    handleFieldChange();
+  };
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid gap-4 md:grid-cols-2">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="grid flex-1 grid-rows-[auto_auto_auto_1fr_auto] gap-x-4 gap-y-5 max-md:grid-rows-none md:grid-cols-2">
       <input
         type="text"
         tabIndex={-1}
@@ -224,6 +235,8 @@ const ContactForm = () => {
         id="contact-name"
         label="Full name"
         type="text"
+        icon="person"
+        placeholder="Your name"
         autoComplete="name"
         maxLength={FIELD_LIMITS.name}
         error={errors.name}
@@ -238,6 +251,8 @@ const ContactForm = () => {
         id="contact-email"
         label="Email address"
         type="email"
+        icon="email"
+        placeholder="you@example.com"
         autoComplete="email"
         spellCheck={false}
         maxLength={FIELD_LIMITS.email}
@@ -248,6 +263,8 @@ const ContactForm = () => {
         id="contact-phone"
         label="Phone number"
         type="tel"
+        icon="phone"
+        placeholder="With country code"
         autoComplete="tel"
         error={errors.phone}
         {...withStatusReset(phoneField)}
@@ -256,30 +273,55 @@ const ContactForm = () => {
         id="contact-subject"
         label="Project purpose"
         type="text"
+        icon="tag"
+        placeholder="Type or pick below"
         autoComplete="off"
         maxLength={FIELD_LIMITS.subject}
         error={errors.subject}
         {...withStatusReset(subjectField)}
       />
+      <div role="group" aria-label="Common purposes" className="-mt-2 flex flex-wrap gap-2 md:col-span-2">
+        {purposes.map((purpose) => (
+          <button
+            key={purpose}
+            type="button"
+            aria-pressed={subject === purpose}
+            onClick={() => pickPurpose(purpose)}
+            className="choice"
+          >
+            {purpose}
+          </button>
+        ))}
+      </div>
+
       <TextField
         as="textarea"
         id="contact-message"
         label="Tell me about the project"
         rows="6"
+        placeholder="What do you need, who is it for, and when do you need it?"
+        hint={
+          <span className="tabular-nums text-muted">
+            {message.length} / {FIELD_LIMITS.message}
+          </span>
+        }
         maxLength={FIELD_LIMITS.message}
         error={errors.message}
-        className="md:col-span-2"
+        className="flex flex-col md:col-span-2 [&>.relative]:flex-1"
         {...withStatusReset(messageField)}
       />
 
-      <div className="flex flex-col gap-4 md:col-span-2 md:flex-row md:items-center">
-        <button type="submit" disabled={isSubmitting} className="btn btn-solid shrink-0">
+      <div className="flex flex-col gap-3 md:col-span-2">
+        <button type="submit" disabled={isSubmitting} className="btn btn-solid min-h-[3.125rem] w-full">
           {isSubmitting ? "Sending…" : "Send Message"}
         </button>
         {/* Always in the page, so screen readers announce a message when it arrives. */}
         <p
           role="status"
-          className={cx("text-[0.9375rem]", emailStatus.type === "error" ? "text-danger" : "text-cyan")}
+          className={cx(
+            "text-[0.9375rem] empty:hidden",
+            emailStatus.type === "error" ? "text-danger" : "text-cyan"
+          )}
         >
           {emailStatus.message}
         </p>

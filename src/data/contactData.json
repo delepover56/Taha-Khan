@@ -3,11 +3,7 @@
     "eyebrow": "Contact",
     "titleSegments": [
       {
-        "text": "Contact Taha Khan to "
-      },
-      {
-        "text": "build something great",
-        "highlight": true
+        "text": "Contact Taha Khan to build something great"
       }
     ],
     "summary": "Planning a new store or website, improving one you already have, or hiring a developer? Send me a message through the form, email, or WhatsApp and tell me what you need.",
@@ -19,7 +15,8 @@
       "title": "Let's start a conversation",
       "text": "Best for project details, job opportunities, and anything with attachments.",
       "href": "mailto:Taha82426980@gmail.com",
-      "linkLabel": "Send an Email"
+      "linkLabel": "Send an Email",
+      "iconKey": "email"
     },
     {
       "eyebrow": "WhatsApp",
@@ -27,7 +24,8 @@
       "text": "Best for quick questions and faster replies.",
       "href": "https://wa.me/923192924947?text=Hi%20Taha,%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.",
       "linkLabel": "Chat on WhatsApp",
-      "external": true
+      "external": true,
+      "iconKey": "whatsapp"
     },
     {
       "eyebrow": "LinkedIn",
@@ -35,53 +33,40 @@
       "text": "See my work history and stay in touch.",
       "href": "https://www.linkedin.com/in/taha-khan03/",
       "linkLabel": "View LinkedIn",
-      "external": true
-    },
-    {
-      "eyebrow": "Location",
-      "title": "Based in Karachi, Pakistan",
-      "text": "I work remotely with teams and clients anywhere."
+      "external": true,
+      "iconKey": "linkedin"
     }
   ],
   "formIntro": {
     "eyebrow": "Contact Form",
     "title": "Tell me about your project",
-    "summary": "Share your goals, timeline, and what you need built, and I'll reply with the next steps."
+    "summary": "Share your goals, timeline, and what you need built, and I'll reply with the next steps.",
+    "purposes": [
+      "Shopify store",
+      "WordPress website",
+      "React app",
+      "Speed and SEO",
+      "Job opportunity"
+    ]
   },
   "detailCards": [
     {
       "eyebrow": "Response",
       "title": "Usually within 24 hours",
-      "text": "I reply with clear answers and practical next steps. WhatsApp is often the fastest way to reach me."
+      "text": "I reply with clear answers and practical next steps. WhatsApp is often the fastest way to reach me.",
+      "iconKey": "clock"
     },
     {
       "eyebrow": "Availability",
       "title": "Open to new opportunities",
-      "text": "Front-end roles, freelance stores and websites, and long-term collaborations."
+      "text": "Front-end roles, freelance stores and websites, and long-term collaborations.",
+      "iconKey": "briefcase"
+    },
+    {
+      "eyebrow": "Location",
+      "title": "Based in Karachi, Pakistan",
+      "text": "I work remotely with teams and clients anywhere.",
+      "iconKey": "location"
     }
-  ],
-  "ctaStrip": {
-    "eyebrow": "Prefer direct contact?",
-    "text": "If you'd rather skip the contact form, feel free to reach out by email or WhatsApp.",
-    "email": {
-      "href": "mailto:Taha82426980@gmail.com",
-      "label": "Email Me",
-      "ariaLabel": "Email Taha Khan directly"
-    },
-    "whatsapp": {
-      "href": "https://wa.me/923192924947?text=Hi%20Taha,%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.",
-      "label": "WhatsApp",
-      "ariaLabel": "Chat with Taha Khan on WhatsApp"
-    },
-    "socialLinks": [
-      {
-        "href": "https://github.com/delepover56",
-        "label": "GitHub"
-      },
-      {
-        "href": "https://www.linkedin.com/in/taha-khan03/",
-        "label": "LinkedIn"
-      }
-    ]
-  }
+  ]
 }

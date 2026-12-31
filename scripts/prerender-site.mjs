@@ -243,9 +243,9 @@ const renderContactSnapshot = ({ contactData }) => `
       </section>
 
       <section>
-        <h2>${escapeHtml(contactData.ctaStrip.eyebrow)}</h2>
-        <p>${escapeHtml(contactData.ctaStrip.text)}</p>
-        <p><a href="${escapeAttr(contactData.ctaStrip.email.href)}">${escapeHtml(contactData.ctaStrip.email.label)}</a></p>
+        ${contactData.detailCards
+          .map((item) => `<h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(item.text)}</p>`)
+          .join("")}
       </section>
     </article>`;
 
