@@ -95,7 +95,7 @@
           "highlight": true
         },
         {
-          "text": ". I hold a Higher Diploma in Software Engineering from Aptech with an A grade."
+          "text": ". I hold a Higher Diploma in Software Engineering from Aptech."
         }
       ]
     ],
@@ -170,7 +170,7 @@
       },
       {
         "question": "What are your qualifications?",
-        "answer": "A Higher Diploma in Software Engineering from Aptech with an A grade, and freeCodeCamp certifications in Front-End Development Libraries, JavaScript, and Responsive Web Design.",
+        "answer": "A Higher Diploma in Software Engineering from Aptech, and freeCodeCamp certifications in Front-End Development Libraries, JavaScript, and Responsive Web Design.",
         "link": {
           "to": "/resume",
           "label": "Read my resume"

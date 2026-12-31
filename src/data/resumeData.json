@@ -49,7 +49,7 @@
         "period": "Issued Mar 2, 2026",
         "title": "Higher Diploma in Software Engineering",
         "place": "Aptech Learning Pakistan",
-        "note": "Completed on February 16, 2026 with an A grade, including the DAE-CIT bridge courses. Five semesters covering front-end development, PHP and Laravel, C# and ASP.NET Core, databases, cloud, DevOps, and mobile apps, with a project for the web, PHP, .NET, and mobile stages. This is the provisional certificate.",
+        "note": "Completed on February 16, 2026, including the DAE-CIT bridge courses. Five semesters covering front-end development, PHP and Laravel, C# and ASP.NET Core, databases, cloud, DevOps, and mobile apps, with a project for the web, PHP, .NET, and mobile stages. This is the provisional certificate.",
         "linkLabel": "View Certificate",
         "skills": [
           "JavaScript",
@@ -66,7 +66,7 @@
           "src": "/certificates/aptech-hdse-certificate.webp",
           "width": 995,
           "height": 1327,
-          "alt": "Provisional certificate from Aptech Learning awarding Muhammad Taha Khan the Higher Diploma in Software Engineering with DAE-CIT Bridge Courses on 16 February 2026, grade A"
+          "alt": "Provisional certificate from Aptech Learning awarding Muhammad Taha Khan the Higher Diploma in Software Engineering with DAE-CIT Bridge Courses on 16 February 2026"
         },
         "category": "diploma"
       },
@@ -144,7 +144,7 @@
         "period": "Jun 2022 - Feb 2026",
         "title": "Higher Diploma in Software Engineering (HDSE)",
         "place": "Aptech Learning Pakistan, Metro Star Gate, Karachi",
-        "note": "Graduated with an A grade. Covered responsive web design, JavaScript, SEO, PHP and Laravel, SQL databases, Angular with TypeScript, ASP.NET Core, Java, Azure, Agile and DevOps, Flutter, and Oracle ERP."
+        "note": "Covered responsive web design, JavaScript, SEO, PHP and Laravel, SQL databases, Angular with TypeScript, ASP.NET Core, Java, Azure, Agile and DevOps, Flutter, and Oracle ERP."
       }
     ]
   },
