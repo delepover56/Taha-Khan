@@ -761,6 +761,11 @@ body:has(input:focus, textarea:focus) .mobile-menu__bubble {
     border-color 180ms ease;
 }
 
+.cursor-ring {
+  border-color: color-mix(in srgb, var(--color-violet) 55%, var(--color-white));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-violet) 60%, transparent);
+}
+
 [data-cursor-on] > .cursor-ring,
 [data-cursor-on] > .cursor-dot {
   opacity: 1;
@@ -787,13 +792,6 @@ body:has(input:focus, textarea:focus) .mobile-menu__bubble {
 @keyframes status-pulse {
   50% {
     opacity: 0.35;
-  }
-}
-
-@keyframes settle-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
   }
 }
 

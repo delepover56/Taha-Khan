@@ -95,43 +95,46 @@ const MyInfo = () => {
         <div
           id="profile-details"
           className={cx(
-            "lg:block",
-            isOpen ? "animate-[settle-in_320ms_var(--ease-settle)] lg:animate-none" : "hidden"
+            "grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-settle",
+            "lg:visible lg:block lg:opacity-100",
+            isOpen ? "grid-rows-[1fr]" : "invisible grid-rows-[0fr] opacity-0"
           )}
         >
-          <p className="mt-2 text-sm leading-relaxed text-muted lg:mt-5">{profile.intro}</p>
-          <p className="mt-3 hidden text-sm font-medium text-ink lg:block">{profile.experience}</p>
+          <div className="min-h-0 overflow-hidden lg:overflow-visible">
+            <p className="mt-2 text-sm leading-relaxed text-muted lg:mt-5">{profile.intro}</p>
+            <p className="mt-3 hidden text-sm font-medium text-ink lg:block">{profile.experience}</p>
 
-          <div className="mt-3 grid border-y border-line py-2 md:grid-cols-2 md:gap-x-8 lg:mt-4 lg:grid-cols-1">
-            {contactItems.map((item) => (
-              <ContactRow key={item.label} item={item} />
-            ))}
+            <div className="mt-3 grid border-y border-line py-2 md:grid-cols-2 md:gap-x-8 lg:mt-4 lg:grid-cols-1">
+              {contactItems.map((item) => (
+                <ContactRow key={item.label} item={item} />
+              ))}
+            </div>
+
+            <ul className="mt-4 grid grid-cols-4 gap-2">
+              {socialLinks.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={item.label}
+                    className="raised-tile"
+                  >
+                    <ProfileIcon name={item.iconKey} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href={profile.resumeHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-quiet mt-3 w-full"
+            >
+              {profile.resumeLabel}
+            </a>
           </div>
-
-          <ul className="mt-4 grid grid-cols-4 gap-2">
-            {socialLinks.map((item) => (
-              <li key={item.label}>
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={item.label}
-                  className="raised-tile"
-                >
-                  <ProfileIcon name={item.iconKey} />
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <a
-            href={profile.resumeHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-quiet mt-3 w-full"
-          >
-            {profile.resumeLabel}
-          </a>
         </div>
       </SpotlightCard>
     </aside>

@@ -82,7 +82,7 @@ const CustomCursor = () => {
 
   return (
     <div ref={rootRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[500]">
-      <span className="cursor-ring absolute -left-4 -top-4 size-8 rounded-full border border-white/70 bg-violet/15" />
+      <span className="cursor-ring absolute -left-4 -top-4 size-8 rounded-full border-[1.5px] bg-violet/15" />
       <span className="cursor-dot absolute -left-1 -top-1 size-2 rounded-full bg-cyan" />
     </div>
   );
