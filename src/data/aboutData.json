@@ -153,22 +153,6 @@
     "title": "Common questions",
     "items": [
       {
-        "question": "Who is Taha Khan?",
-        "answer": "I am Muhammad Taha Khan, a front-end and e-commerce web developer from Karachi, Pakistan. I work as an E-Commerce Web Developer at Nexa Commerce and have over 4 years in web development, including professional work since 2024."
-      },
-      {
-        "question": "What can you build?",
-        "answer": "Shopify stores, WordPress and WooCommerce websites, landing pages, and React web apps, including full-stack apps with Node.js, Express, and MongoDB. I also improve speed and technical SEO on existing sites.",
-        "link": {
-          "to": "/portfolio",
-          "label": "See my projects"
-        }
-      },
-      {
-        "question": "Which technologies do you use?",
-        "answer": "React, JavaScript, HTML, CSS, and Tailwind CSS on the front end, Shopify with Liquid and WordPress with Elementor for stores and business sites, and Node.js, Express, and MongoDB on the back end."
-      },
-      {
         "question": "What are your qualifications?",
         "answer": "A Higher Diploma in Software Engineering from Aptech, and freeCodeCamp certifications in Front-End Development Libraries, JavaScript, and Responsive Web Design.",
         "link": {
@@ -177,16 +161,16 @@
         }
       },
       {
-        "question": "Do you work with clients outside Pakistan?",
-        "answer": "Yes. I am based in Karachi and work remotely with teams and clients anywhere."
-      },
-      {
         "question": "How can I hire you?",
         "answer": "Send me a message through the contact form, email, or WhatsApp with what you need. I usually reply within 24 hours. I am open to front-end roles, freelance stores and websites, and long-term collaborations.",
         "link": {
           "to": "/contact",
           "label": "Contact me"
         }
+      },
+      {
+        "question": "Do you work with clients outside Pakistan?",
+        "answer": "Yes. I am based in Karachi and work remotely with teams and clients anywhere."
       }
     ]
   }

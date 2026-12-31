@@ -137,7 +137,6 @@ const renderResumeSnapshot = ({ resumeData }) => `
       <header>
         <p>${escapeHtml(resumeData.intro.eyebrow)}</p>
         <h1>Taha Khan - ${escapeHtml(resumeData.intro.title)}</h1>
-        <p>${escapeHtml(resumeData.intro.summary)}</p>
         ${renderList(resumeData.intro.tags)}
       </header>
 

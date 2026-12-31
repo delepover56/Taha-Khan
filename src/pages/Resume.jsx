@@ -21,8 +21,7 @@ const Resume = () => {
   return (
     <article aria-labelledby="resume-heading" className="flex flex-col gap-8 lg:gap-10">
       <PageIntro id="resume-heading" title={intro.title}>
-        <p className="copy">{intro.summary}</p>
-        <ul className="mt-4 flex flex-wrap gap-2">
+        <ul className="flex flex-wrap gap-2">
           {intro.tags.map((tag) => (
             <li key={tag} className="chip">
               {tag}

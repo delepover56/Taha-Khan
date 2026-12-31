@@ -9,7 +9,10 @@ const CommonQuestions = ({ title, items }) => (
     </h2>
     <div className="mt-5 grid gap-3 md:grid-cols-2 lg:mt-7 lg:gap-4">
       {items.map(({ question, answer, link }) => (
-        <SpotlightCard key={question} className="flex flex-col items-start p-5 lg:p-6">
+        <SpotlightCard
+          key={question}
+          className="flex flex-col items-start p-5 md:last:odd:col-span-2 lg:p-6"
+        >
           <h3 className="title-md">{question}</h3>
           <p className="copy mt-2">{answer}</p>
           {link ? (
