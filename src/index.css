@@ -461,30 +461,6 @@
   initial-value: 0;
 }
 
-.spot-beam {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: -1;
-  width: 900px;
-  height: 900px;
-  margin: -450px 0 0 -450px;
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in srgb, var(--color-violet) 46%, transparent),
-    color-mix(in srgb, var(--color-violet) 17%, transparent) 46%,
-    transparent
-  );
-  transition: opacity 420ms ease;
-}
-
-.spot-beam[data-on] {
-  opacity: 1;
-}
-
 .spot {
   position: relative;
   isolation: isolate;
@@ -539,18 +515,6 @@
 }
 
 @media (max-width: 767px) {
-  .spot-beam {
-    width: 440px;
-    height: 440px;
-    margin: -220px 0 0 -220px;
-    background: radial-gradient(
-      closest-side,
-      color-mix(in srgb, var(--color-violet) 34%, transparent),
-      color-mix(in srgb, var(--color-violet) 12%, transparent) 48%,
-      transparent
-    );
-  }
-
   .spot::after {
     background: radial-gradient(
       200px circle at var(--x, 50%) var(--y, 0%),

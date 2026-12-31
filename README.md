@@ -15,7 +15,7 @@ Production: [https://taha-khan.vercel.app/](https://taha-khan.vercel.app/)
 - Portfolio page with animated filters and project details that open from the card you clicked
 - Resume page with experience, certifications, education, skills, current learning, and resume download
 - Contact page with a validated, spam-protected EmailJS form
-- One shared spotlight that follows the mouse or finger and lights nearby card edges
+- One shared spotlight that lights the card under the mouse or finger and the edges of cards near it
 - Floating mobile menu
 - Real app preloader that waits for route, font, image, and icon readiness without fake timeouts
 - Static display content extracted into `src/data`

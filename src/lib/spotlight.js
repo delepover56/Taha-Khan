@@ -5,7 +5,7 @@ const NEAR = 320;
 const TOUCH_FADE_MS = 1100;
 const LEAN_EASE = 0.09;
 
-export const startSpotlight = (beam) => {
+export const startSpotlight = () => {
   const cards = document.getElementsByClassName("spot");
   const leaners = document.getElementsByClassName("lean");
   const lean = { x: 0, y: 0 };
@@ -31,8 +31,6 @@ export const startSpotlight = (beam) => {
     const boxes = Array.from(cards, (card) => [card, card.getBoundingClientRect()]);
 
     // Then write.
-    beam.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    beam.setAttribute("data-on", "");
     setLit(target?.closest(".spot") ?? null);
 
     boxes.forEach(([card, { left, top, right, bottom }]) => {
@@ -84,7 +82,6 @@ export const startSpotlight = (beam) => {
 
   const off = () => {
     point = null;
-    beam.removeAttribute("data-on");
     setLit(null);
     Array.from(cards, (card) => card.removeAttribute("data-near"));
   };

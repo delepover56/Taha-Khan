@@ -1,18 +1,17 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { startSpotlight } from "@/lib/spotlight";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 
-// Mount once. Any element with the "spot" class then reacts to the light.
+// Mount once. The light only shows on elements with the "spot" class, never on the page behind.
 const Spotlight = () => {
-  const beamRef = useRef(null);
   const isCalm = useMediaQuery("(prefers-reduced-motion: reduce)");
 
   useEffect(() => {
     if (isCalm) return undefined;
-    return startSpotlight(beamRef.current);
+    return startSpotlight();
   }, [isCalm]);
 
-  return <div ref={beamRef} aria-hidden="true" className="spot-beam" />;
+  return null;
 };
 
 export default Spotlight;
