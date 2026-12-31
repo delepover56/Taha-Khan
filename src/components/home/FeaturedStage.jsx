@@ -4,8 +4,11 @@ import projects from "@/data/projectsData.json";
 import { getProjectLinks, getProjectSummary, projectImage } from "@/lib/projects";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 
-const STAGE_QUERY =
-  "(min-width: 1024px) and (min-height: 640px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+// A phone on its side is too short for the stage, so it keeps the swipe row.
+const STAGE_QUERY = [
+  "(max-width: 1023px) and (orientation: portrait) and (prefers-reduced-motion: no-preference)",
+  "(min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)",
+].join(", ");
 const LIGHTS = [
   "var(--color-violet)",
   "color-mix(in srgb, var(--color-cyan) 62%, var(--color-page))",
@@ -113,7 +116,7 @@ const FeaturedStage = () => {
       className="stage"
       style={{ "--count": featured.length }}
     >
-      <div className="stage__pin">
+      <div data-pin className="stage__pin">
         <div className="stage__heading">
           <h2 id="featured-heading" className="title-lg">
             Featured projects

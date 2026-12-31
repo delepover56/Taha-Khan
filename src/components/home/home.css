@@ -311,7 +311,7 @@ html:not([data-booted]) .hero * {
   margin-top: auto;
 }
 
-/* Desktop with a mouse: one project holds the stage at a time.
+/* One project holds the stage at a time.
    Slides make no stacking context, so every screen stays above every light. */
 .stage[data-mode="stage"] {
   height: calc(var(--count) * 82svh);
@@ -436,6 +436,82 @@ html:not([data-booted]) .hero * {
   [data-mode="stage"] .stage__screen {
     width: min(62cqw, 78cqh);
     margin-left: calc(min(62cqw, 78cqh) / -2);
+  }
+}
+
+/* The stage on a phone or an upright tablet. It stops above the floating menu button.
+   The name and screen are centred between the heading and the text. */
+@media (max-width: 1023px) {
+  .stage[data-mode="stage"] {
+    height: calc(var(--count) * 78svh);
+  }
+
+  [data-mode="stage"] .stage__pin {
+    top: 0.75rem;
+    height: calc(100svh - 5.5rem);
+    min-height: 0;
+  }
+
+  [data-mode="stage"] .stage__heading {
+    gap: 0.5rem;
+    inset: 0.75rem 1rem auto;
+  }
+
+  [data-mode="stage"] .stage__heading h2 {
+    font-size: min(1.25rem, 4.8vw);
+    white-space: nowrap;
+  }
+
+  [data-mode="stage"] .stage__heading .btn {
+    flex: none;
+    padding-inline: 0.75rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  [data-mode="stage"] .stage__slide {
+    --name: min(calc(150cqw / var(--letters)), 14cqh);
+    --screen: min(88cqw, 52cqh);
+    --screen-top: calc((100cqh - 9rem - var(--screen) * 0.625 + var(--name) * 0.8) / 2);
+  }
+
+  [data-mode="stage"] .stage__glow {
+    background: radial-gradient(
+      96cqw 46cqh at 50% 42%,
+      color-mix(in srgb, var(--light) 78%, var(--color-white)),
+      var(--light) 34%,
+      color-mix(in srgb, var(--light) 26%, var(--color-page)) 76%,
+      color-mix(in srgb, var(--color-surface) 60%, var(--color-page)) 125%
+    );
+  }
+
+  [data-mode="stage"] .stage__name {
+    bottom: calc(100cqh - var(--screen-top) - 0.24em);
+    font-size: var(--name);
+  }
+
+  [data-mode="stage"] .stage__screen {
+    top: var(--screen-top);
+    width: var(--screen);
+    margin-left: calc(var(--screen) / -2);
+  }
+
+  [data-mode="stage"] .stage__info {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.875rem;
+    padding: 2.5rem 1rem 2.75rem;
+  }
+
+  [data-mode="stage"] .stage__nav {
+    inset: auto 1rem 0;
+  }
+}
+
+@media (max-width: 767px) {
+  [data-mode="stage"] .stage__info p {
+    font-size: clamp(0.8125rem, 3.9vw, 0.875rem);
+    line-height: 1.5;
   }
 }
 
