@@ -17,6 +17,17 @@ const LIGHTS = [
 
 const featured = projects.filter((project) => project.featured);
 
+// A long name takes two lines on a phone. This finds the letters in its longer line, to size it.
+const phoneLines = (name) => {
+  if (name.length <= 14) return { "--lines": 1, "--line": name.length };
+  const words = name.split(" ");
+  const splits = words.slice(1).map((_, index) => {
+    const first = words.slice(0, index + 1).join(" ").length;
+    return Math.max(first, name.length - first - 1);
+  });
+  return { "--lines": 2, "--line": Math.min(name.length, ...splits) };
+};
+
 const Slide = ({ project, index }) => {
   const github = getProjectLinks(project.github)[0];
 
@@ -24,7 +35,11 @@ const Slide = ({ project, index }) => {
     <li
       data-slide
       className="stage__slide spot card"
-      style={{ "--light": LIGHTS[index % LIGHTS.length], "--letters": project.name.length }}
+      style={{
+        "--light": LIGHTS[index % LIGHTS.length],
+        "--letters": project.name.length,
+        ...phoneLines(project.name),
+      }}
     >
       <div data-part="glow" aria-hidden="true" className="stage__glow" />
       <h3 data-part="name" className="stage__name order-2">
@@ -36,7 +51,7 @@ const Slide = ({ project, index }) => {
           alt={project.alt}
           loading="lazy"
           decoding="async"
-          sizes="(min-width: 1024px) 660px, 84vw"
+          sizes="(min-width: 1024px) 660px, 92vw"
         />
       </div>
       <div data-part="info" className="stage__info order-3">

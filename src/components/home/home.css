@@ -444,8 +444,8 @@ html:not([data-booted]) .hero * {
   }
 }
 
-/* The stage on a phone or an upright tablet. It stops above the floating menu button.
-   The name and screen are centred between the heading and the text. */
+/* The stage on a phone or an upright tablet. It stops above the floating menu button, and grows
+   when the address bar hides. Name, screen and text stack, with the spare room shared out. */
 @media (max-width: 1023px) {
   .stage[data-mode="stage"] {
     height: calc(var(--count) * 78svh);
@@ -454,6 +454,7 @@ html:not([data-booted]) .hero * {
   [data-mode="stage"] .stage__pin {
     top: 0.75rem;
     height: calc(100svh - 5.5rem);
+    height: calc(100dvh - 5.5rem);
     min-height: 0;
   }
 
@@ -475,9 +476,11 @@ html:not([data-booted]) .hero * {
   }
 
   [data-mode="stage"] .stage__slide {
-    --name: min(calc(150cqw / var(--letters)), 14cqh);
-    --screen: min(88cqw, 52cqh);
-    --screen-top: calc((100cqh - 9rem - var(--screen) * 0.625 + var(--name) * 0.8) / 2);
+    --name: min(calc(150cqw / var(--line)), calc(13cqh / (var(--lines) + 0.1)));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 4rem;
   }
 
   [data-mode="stage"] .stage__glow {
@@ -491,21 +494,36 @@ html:not([data-booted]) .hero * {
   }
 
   [data-mode="stage"] .stage__name {
-    bottom: calc(100cqh - var(--screen-top) - 0.24em);
+    position: relative;
+    inset: auto;
+    order: 1;
+    margin-block: auto calc(0.75rem + 0.3em);
+    padding-inline: 1rem;
+    white-space: normal;
+    text-wrap: balance;
     font-size: var(--name);
+    line-height: 1.15;
   }
 
   [data-mode="stage"] .stage__screen {
-    top: var(--screen-top);
-    width: var(--screen);
-    margin-left: calc(var(--screen) / -2);
+    position: relative;
+    inset: auto;
+    order: 2;
+    flex: 0 1 calc(92cqw / 1.6);
+    min-height: 0;
+    width: auto;
+    margin: 0 0 auto;
   }
 
   [data-mode="stage"] .stage__info {
+    position: relative;
+    inset: auto;
+    flex: none;
     flex-direction: column;
     align-items: stretch;
     gap: 0.875rem;
-    padding: 2.5rem 1rem 2.75rem;
+    width: 100%;
+    padding: 1.25rem 1rem 2.75rem;
   }
 
   [data-mode="stage"] .stage__nav {

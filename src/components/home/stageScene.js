@@ -2,7 +2,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
-// A phone's address bar resizes the window mid-scroll. The stage is sized in svh, so nothing moved.
+// A phone's address bar resizes the window mid-scroll. The scroll length is in svh, so it holds.
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 const COMPACT_QUERY = "(max-width: 1023px)";
@@ -25,12 +25,13 @@ export const buildStageScene = (stage) => {
   };
 
   // How far a screen travels, in percent of its own height. On a phone the screens are small next
-  // to the stage, so the distance is measured to take them fully out of it.
+  // to the stage, so the distance is measured to take them fully out of it, with
+  // room to spare for the stage growing when the address bar hides.
   const isCompact = () => window.matchMedia(COMPACT_QUERY).matches;
   const below = (_, screen) =>
-    isCompact() ? ((pin.clientHeight - screen.offsetTop) / screen.offsetHeight) * 100 + 24 : 130;
+    isCompact() ? ((pin.clientHeight - screen.offsetTop) / screen.offsetHeight) * 100 + 55 : 130;
   const above = (_, screen) =>
-    isCompact() ? (screen.offsetTop / screen.offsetHeight) * -100 - 124 : -150;
+    isCompact() ? (screen.offsetTop / screen.offsetHeight) * -100 - 155 : -150;
 
   const context = gsap.context(() => {
     timeline = gsap.timeline({
