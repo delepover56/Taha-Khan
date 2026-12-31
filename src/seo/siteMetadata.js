@@ -9,7 +9,7 @@ export const SITE = {
   locale: "en_US",
   themeColor: "#080d17",
   dateModified: "2026-12-30",
-  defaultImage: "/Images/preview.png?v=3",
+  defaultImage: "/Images/preview.png?v=4",
   defaultImageWidth: 1200,
   defaultImageHeight: 630,
   defaultImageAlt: "Taha Khan, front-end developer. React, WordPress, WooCommerce, Shopify",

@@ -1,11 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" fill="none">
 <defs>
-<linearGradient id="t" x1="40" y1="44" x2="150" y2="150" gradientUnits="userSpaceOnUse"><stop stop-color="#a99cff"/><stop offset=".5" stop-color="#8a7cf0"/><stop offset="1" stop-color="#28cde5"/></linearGradient>
-<linearGradient id="e" x1="0" y1="0" x2="192" y2="192" gradientUnits="userSpaceOnUse"><stop stop-color="#8a7cf0"/><stop offset=".55" stop-color="#6755e8" stop-opacity=".55"/><stop offset="1" stop-color="#28cde5"/></linearGradient>
-<radialGradient id="b" cx="96" cy="88" r="104" gradientUnits="userSpaceOnUse"><stop stop-color="#6755e8" stop-opacity=".5"/><stop offset="1" stop-color="#6755e8" stop-opacity="0"/></radialGradient>
+<radialGradient id="s" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0 206 -168 0 96 -14)"><stop stop-color="#9d90ff"/><stop offset=".38" stop-color="#6755e8"/><stop offset=".72" stop-color="#6755e8" stop-opacity=".5"/><stop offset="1" stop-color="#6755e8" stop-opacity=".08"/></radialGradient>
+<linearGradient id="e" x1="60" y1="0" x2="132" y2="192" gradientUnits="userSpaceOnUse"><stop stop-color="#b3a8ff"/><stop offset=".6" stop-color="#6755e8"/><stop offset="1" stop-color="#28cde5"/></linearGradient>
 </defs>
-<rect x="5" y="5" width="182" height="182" rx="46" fill="#080d17"/>
-<rect x="5" y="5" width="182" height="182" rx="46" fill="url(#b)" stroke="url(#e)" stroke-width="6"/>
-<g stroke="url(#t)" stroke-linecap="round" stroke-linejoin="round"><path d="M52 76V56H140V76M96 56V138M76 138H116" stroke-width="52" stroke-opacity="0.05"/><path d="M52 76V56H140V76M96 56V138M76 138H116" stroke-width="44" stroke-opacity="0.06"/><path d="M52 76V56H140V76M96 56V138M76 138H116" stroke-width="36" stroke-opacity="0.08"/><path d="M52 76V56H140V76M96 56V138M76 138H116" stroke-width="29" stroke-opacity="0.11"/><path d="M52 76V56H140V76M96 56V138M76 138H116" stroke-width="23" stroke-opacity="0.18"/><path d="M52 76V56H140V76M96 56V138M76 138H116" stroke-width="15"/></g>
-<path d="M52 76V56H140V76M96 56V138M76 138H116" stroke="#fff" stroke-opacity=".92" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="3" y="3" width="186" height="186" rx="48" fill="#080d17"/>
+<rect x="3" y="3" width="186" height="186" rx="48" fill="url(#s)" stroke="url(#e)" stroke-width="5"/>
+<path d="M53.6 51.5Q53.6 48.1 53.9 45.2Q54.3 42.3 54.7 40.3Q63.2 42.2 72.1 42.9Q80.9 43.6 89.8 43.6Q102.7 43.6 115.5 41.9Q128.3 40.2 140.4 37Q139.6 45.2 137.3 50.7Q135.1 56.1 131.3 58.9Q127.4 61.7 121.2 62.6Q115.6 63.3 107.7 64Q99.8 64.8 91.3 65.3Q82.8 65.8 75 66.1Q67.3 66.3 61.8 66.3Q58.5 66.3 56.7 64.1Q54.9 61.9 54.2 58.4Q53.6 54.9 53.6 51.5ZM108.2 55.6Q108.2 60.1 107.3 68.1Q106.3 76 105 85.9Q103.6 95.8 102.3 106.3Q101 116.8 100 126.4Q99.1 136 99.1 143.2Q99.1 154.1 101 159Q89.8 156.8 84.3 153.7Q78.7 150.5 76.9 146.1Q75.1 141.7 75.1 135.9Q75.1 131.4 75.9 124.1Q76.7 116.8 77.8 107.8Q79 98.7 80.2 88.8Q81.5 78.9 82.3 69.1Q83.2 59.3 83.2 50.4Z" fill="#fff"/>
 </svg>

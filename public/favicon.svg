@@ -1,11 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" fill="none">
 <defs>
-<linearGradient id="t" x1="40" y1="44" x2="150" y2="150" gradientUnits="userSpaceOnUse"><stop stop-color="#a99cff"/><stop offset=".5" stop-color="#8a7cf0"/><stop offset="1" stop-color="#28cde5"/></linearGradient>
-<linearGradient id="e" x1="0" y1="0" x2="192" y2="192" gradientUnits="userSpaceOnUse"><stop stop-color="#8a7cf0"/><stop offset=".55" stop-color="#6755e8" stop-opacity=".55"/><stop offset="1" stop-color="#28cde5"/></linearGradient>
-<radialGradient id="b" cx="96" cy="88" r="104" gradientUnits="userSpaceOnUse"><stop stop-color="#6755e8" stop-opacity=".5"/><stop offset="1" stop-color="#6755e8" stop-opacity="0"/></radialGradient>
+<radialGradient id="s" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0 206 -168 0 96 -14)"><stop stop-color="#9d90ff"/><stop offset=".38" stop-color="#6755e8"/><stop offset=".72" stop-color="#6755e8" stop-opacity=".5"/><stop offset="1" stop-color="#6755e8" stop-opacity=".08"/></radialGradient>
+<linearGradient id="e" x1="60" y1="0" x2="132" y2="192" gradientUnits="userSpaceOnUse"><stop stop-color="#b3a8ff"/><stop offset=".6" stop-color="#6755e8"/><stop offset="1" stop-color="#28cde5"/></linearGradient>
 </defs>
-<rect x="3" y="3" width="186" height="186" rx="44" fill="#080d17"/>
-<rect x="3" y="3" width="186" height="186" rx="44" fill="url(#b)" stroke="url(#e)" stroke-width="6"/>
-<g stroke="url(#t)" stroke-linecap="round" stroke-linejoin="round"><path d="M46 72V54H146V72M96 54V142M70 142H122" stroke-width="46" stroke-opacity="0.12"/><path d="M46 72V54H146V72M96 54V142M70 142H122" stroke-width="36" stroke-opacity="0.2"/><path d="M46 72V54H146V72M96 54V142M70 142H122" stroke-width="24"/></g>
-<path d="M46 72V54H146V72M96 54V142M70 142H122" stroke="#fff" stroke-opacity=".92" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="2" y="2" width="188" height="188" rx="44" fill="#080d17"/>
+<rect x="2" y="2" width="188" height="188" rx="44" fill="url(#s)" stroke="url(#e)" stroke-width="4"/>
+<path d="M47.9 45.4Q47.9 41.6 48.3 38.3Q48.7 35 49.2 32.8Q58.8 34.9 68.8 35.7Q78.8 36.5 88.9 36.5Q103.5 36.5 117.9 34.6Q132.4 32.6 146.1 29Q145.2 38.3 142.6 44.5Q140.1 50.6 135.8 53.8Q131.4 57 124.4 57.9Q118 58.8 109.1 59.6Q100.2 60.4 90.5 61Q80.9 61.5 72.1 61.9Q63.4 62.2 57.2 62.2Q53.4 62.2 51.4 59.7Q49.3 57.1 48.6 53.2Q47.9 49.3 47.9 45.4ZM109.7 50.1Q109.7 55.2 108.6 64.2Q107.5 73.1 106 84.3Q104.4 95.5 103 107.4Q101.5 119.3 100.4 130.1Q99.4 141 99.4 149.2Q99.4 161.4 101.5 167Q88.9 164.5 82.6 161Q76.3 157.4 74.3 152.4Q72.2 147.4 72.2 140.8Q72.2 135.8 73.1 127.5Q74 119.3 75.3 109Q76.6 98.8 78 87.6Q79.4 76.4 80.4 65.3Q81.4 54.2 81.4 44.2Z" fill="#fff"/>
 </svg>

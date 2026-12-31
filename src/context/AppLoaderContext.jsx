@@ -6,7 +6,7 @@ import { AppLoaderContext } from "@/context/loaderContext";
 const CRITICAL_ASSET_TIMEOUT_MS = 600;
 
 const getCriticalImageSources = () =>
-  Array.from(new Set(["/Images/logo.svg", sideInfoBox.profile.avatarSrc].filter(Boolean)));
+  Array.from(new Set(["/Images/logo.svg?v=3", sideInfoBox.profile.avatarSrc].filter(Boolean)));
 
 const waitForImage = (src) =>
   new Promise((resolve) => {

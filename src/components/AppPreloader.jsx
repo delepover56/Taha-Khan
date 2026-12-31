@@ -27,7 +27,7 @@ const AppPreloader = () => {
             className="absolute size-[34rem] max-w-full rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-violet)_52%,transparent),transparent)]"
           />
           <div className="relative flex flex-col items-center">
-            <img src="/Images/logo.svg" alt="" width="192" height="192" className="size-16" />
+            <img src="/Images/logo.svg?v=3" alt="" width="192" height="192" className="size-16" />
             <p className="mt-4 font-display text-2xl font-bold text-ink">Taha Khan</p>
             <span
               aria-hidden="true"
